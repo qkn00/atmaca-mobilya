@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atmaca Mobilya | Premium Mobilya & Ev Dekorasyonu</title>
+<meta name="description" content="Atmaca Mobilya: salon, yatak odası, yemek odası ve ev dekorasyonu. Özenli işçilik, özel ölçü, kapıya teslim.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--tx:#f2ece0;--mu:#9a948a;--g1:#c9a24a;--g2:#f1d98a;--ln:#ffffff1a;--gold:linear-gradient(135deg,var(--g1),var(--g2) 50%,var(--g1))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:300 16px/1.7 Jost,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.serif{font-family:'Bodoni Moda',serif;font-weight:400;line-height:1.1}
+.eyebrow{font-family:'Bodoni Moda',serif;font-style:italic;color:var(--g1);margin-bottom:14px;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+section{padding:110px 0}
+.btn{display:inline-block;padding:14px 28px;font-size:14px;letter-spacing:.04em;border:1px solid #fff8;cursor:pointer;background:none;color:var(--tx);font-family:inherit;transition:.3s}
+.btn:hover{background:#fff1}
+.btn.gold{background:var(--gold);color:#111;border-color:transparent;font-weight:500}
+.btn.gold:hover{filter:brightness(1.1)}
+.gt{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* glow */
+#glow{position:fixed;width:260px;height:260px;border-radius:50%;background:radial-gradient(#c9a24a55,transparent 70%);filter:blur(24px);pointer-events:none;z-index:1;transform:translate(-50%,-50%);left:-300px;top:-300px;transition:left .25s ease-out,top .25s ease-out}
+/* intro */
+#intro{position:fixed;inset:0;background:#000;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity 1s,visibility 1s;cursor:pointer}
+#intro.off{opacity:0;visibility:hidden}
+#intro .beam{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,#f1d98a66 48%,#fff8 50%,#c9a24a66 52%,transparent 60%);animation:beam 3s ease-in-out infinite alternate;filter:blur(8px)}
+@keyframes beam{from{transform:translateX(-25%)}to{transform:translateX(25%)}}
+#intro .star{font-size:34px;color:var(--g1);position:relative}
+#intro h1{font-size:clamp(34px,7vw,72px);letter-spacing:.12em;position:relative;margin:6px 0}
+#intro i{position:relative;color:var(--tx);font-family:'Bodoni Moda',serif;opacity:.85;margin-top:22px}
+#intro hr{width:min(260px,60vw);border:0;border-top:1px solid var(--g1);position:relative;margin:6px 0}
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding:20px 28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:14px;background:linear-gradient(#000c,transparent)}
+header nav{display:flex;gap:28px;align-items:center}
+header nav:last-child{justify-content:flex-end}
+header a:hover{color:var(--g2)}
+.logo{text-align:center;font-family:'Bodoni Moda',serif;letter-spacing:.18em;font-size:18px;line-height:1.2}
+.logo small{display:block;color:var(--g1);font-size:12px}
+.cta{border:1px solid #fff8;padding:10px 20px}
+@media(max-width:820px){header nav a:not(.cta){display:none}header{grid-template-columns:1fr auto}header nav:first-child{display:none}.logo{text-align:left}}
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 0 60px;position:relative;background:radial-gradient(ellipse at 75% 30%,#3a2a12 0,transparent 55%),linear-gradient(#050505,#0c0905)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 55%,#f1d98a22 62%,transparent 70%)}
+.hero h1{font-size:clamp(40px,7vw,92px);max-width:900px;position:relative}
+.hero p{max-width:520px;color:var(--mu);margin:24px 0 32px;position:relative}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap;position:relative}
+.search{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:1px;background:var(--ln);margin-top:64px;border:1px solid var(--ln);position:relative}
+.search label{background:#0a0a0a;padding:14px 20px;font-size:12px;color:var(--mu);display:block}
+.search select{display:block;width:100%;background:none;border:0;color:var(--tx);font:inherit;font-size:15px;margin-top:2px;outline:0}
+.search select option{background:#111}
+.search .btn{border:0}
+@media(max-width:700px){.search{grid-template-columns:1fr 1fr}.search .btn{grid-column:1/3}}
+/* collections */
+.col{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.col li{list-style:none;border-top:1px solid var(--ln);padding:26px 0;cursor:pointer}
+.col li:last-child{border-bottom:1px solid var(--ln)}
+.col h3{font-size:clamp(30px,4vw,48px);color:#fff4;transition:.4s}
+.col li.on h3{color:var(--tx)}
+.col li p{max-height:0;overflow:hidden;color:var(--mu);transition:.5s;max-width:420px}
+.col li.on p{max-height:140px;margin-top:12px}
+.col li a{color:var(--g1);font-size:14px}
+.pic{aspect-ratio:4/5;position:relative;overflow:hidden;border:1px solid var(--ln);transition:background .6s}
+.pic span{position:absolute;left:24px;bottom:20px;font-family:'Bodoni Moda',serif;font-size:28px;font-style:italic}
+@media(max-width:820px){.col{grid-template-columns:1fr}.pic{aspect-ratio:16/10}}
+/* why */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:70px;align-items:end}
+.why h2{font-size:clamp(34px,5vw,60px)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ln)}
+.three div{padding:34px 28px 0 0}
+.three h3{font-size:24px;margin-bottom:10px}
+.three p{color:var(--mu);font-size:15px}
+@media(max-width:820px){.why,.three{grid-template-columns:1fr}}
+/* products */
+.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:36px;gap:20px;flex-wrap:wrap}
+.head h2{font-size:clamp(34px,5vw,60px)}
+.filters{display:flex;gap:22px;flex-wrap:wrap;align-items:center;padding:16px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);margin-bottom:36px;font-size:14px;position:sticky;top:60px;background:#050505ee;z-index:20;backdrop-filter:blur(8px)}
+.filters select{background:#0a0a0a;color:var(--tx);border:1px solid var(--ln);padding:8px 12px;font:inherit}
+.filters .n{margin-left:auto;color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{opacity:0;transform:translateY(26px);transition:.8s}
+.card.in{opacity:1;transform:none}
+.card .ph{aspect-ratio:4/3;position:relative;border:1px solid var(--ln);overflow:hidden}
+.card .ph b{position:absolute;inset:0;display:grid;place-items:center;font:italic 400 64px 'Bodoni Moda',serif;color:#ffffff22}
+.card .tag{position:absolute;left:12px;top:12px;background:#000a;border:1px solid var(--ln);font-size:11px;padding:3px 10px;letter-spacing:.06em}
+.card em{display:block;margin-top:16px;color:var(--g1);font:italic 14px 'Bodoni Moda',serif}
+.card h3{font-size:22px;margin:4px 0 6px}
+.card small{color:var(--mu)}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.card .pr{font:400 20px 'Bodoni Moda',serif}
+.card .row a{font-size:14px;border-bottom:1px solid var(--g1)}
+.feat .card:nth-child(2){margin-top:60px}
+.more{text-align:center;margin-top:50px}
+/* store */
+.store{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.store h2{font-size:clamp(34px,5vw,60px);margin-bottom:24px}
+.store dl{display:grid;grid-template-columns:110px 1fr;gap:12px;color:var(--mu);margin-bottom:28px}
+.store dt{color:var(--g1);font-style:italic;font-family:'Bodoni Moda',serif}
+form{display:grid;gap:14px}
+input,textarea{background:#0a0a0a;border:1px solid var(--ln);color:var(--tx);padding:14px;font:inherit;width:100%}
+input:focus,textarea:focus{outline:0;border-color:var(--g1)}
+@media(max-width:820px){.store{grid-template-columns:1fr}}
+/* footer */
+footer{padding:90px 0 40px;text-align:center;border-top:1px solid var(--ln);position:relative;overflow:hidden}
+footer .big{font:400 clamp(40px,10vw,130px)/1 'Bodoni Moda',serif;letter-spacing:.08em}
+footer .star{color:var(--g1);font-size:40px}
+footer p{color:var(--mu);margin:16px 0 40px}
+footer .links{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--mu)}
+footer .links a:hover{color:var(--g2)}
+footer small{display:block;margin-top:40px;color:#6b665e}
+.rv{opacity:0;transform:translateY(30px);transition:1s}
+.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<div id="intro"><div class="beam"></div><div class="star">✦</div><h1 class="gt">ATMACA MOBİLYA</h1><hr><i>Premium mobilya &amp; ev dekorasyonu</i></div>
+
+<header>
+  <nav><a href="#koleksiyon">Koleksiyonlar</a><a href="#urunler">Ürünler</a><a href="#magaza">Mağaza</a></nav>
+  <a class="logo" href="#"><small>✦</small>ATMACA MOBİLYA</a>
+  <nav><a href="#neden">Hakkımızda</a><a href="#magaza">Proje &amp; Toplu Sipariş</a><a class="cta" href="#magaza">İletişim</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow" style="position:relative">Atmaca Mobilya</span>
+    <h1>Evinize değer katan <span class="gt">mobilyalar.</span></h1>
+    <p>Salondan yatak odasına, özenli işçilik ve zamansız tasarımla hazırlanan mobilyalar. Özel ölçü ve renk seçenekleriyle.</p>
+    <div class="acts"><a class="btn gold" href="#urunler">Ürünleri Keşfet</a><a class="btn" href="#" data-wa="Merhaba, mobilyalarınız hakkında bilgi almak istiyorum.">WhatsApp'tan Yazın</a></div>
+    <div class="search">
+      <label>Kategori<select id="sc"><option value="">Tüm Kategoriler</option></select></label>
+      <label>Fiyat<select id="sp"><option value="">Tüm Fiyatlar</option><option value="1">20.000 ₺ altı</option><option value="2">20.000 – 50.000 ₺</option><option value="3">50.000 ₺ üstü</option></select></label>
+      <label>Stok<select id="ss"><option value="">Hepsi</option><option value="1">Stokta var</option></select></label>
+      <button class="btn gold" id="go">Ara</button>
+    </div>
+  </div>
+</div>
+
+<section id="koleksiyon"><div class="wrap col">
+  <ul id="cl"></ul>
+  <div class="pic" id="pic"><span id="pt"></span></div>
+</div></section>
+
+<section id="neden" style="padding-top:20px"><div class="wrap">
+  <div class="why rv"><div><span class="eyebrow">Neden Atmaca Mobilya</span><h2>Özenle seçilmiş, uzun ömürlü mobilya.</h2></div>
+  <div><p style="color:var(--mu);margin-bottom:22px">Her ürün sağlam gövde, kaliteli kumaş ve temiz işçilikle üretilir. Evinizin ölçüsüne ve zevkinize göre şekillenir.</p><a class="btn" href="#magaza">Bize Ulaşın</a></div></div>
+  <div class="three rv"><div><h3>Kaliteli işçilik</h3><p>Dayanıklı malzeme, detaylara dikkat eden üretim.</p></div><div><h3>Özel ölçü &amp; renk</h3><p>Ölçünüze ve mekânınıza uygun seçenekler.</p></div><div><h3>Teslim &amp; montaj</h3><p>Kapıya teslim, kurulum dahil hizmet.</p></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head rv"><div><span class="eyebrow">Seçkin Ürünler</span><h2>Öne Çıkan Ürünler</h2></div><a href="#urunler" style="color:var(--g1)">Tüm ürünler →</a></div>
+  <div class="grid feat" id="ft"></div>
+</div></section>
+
+<section id="urunler"><div class="wrap">
+  <div class="head rv"><div><span class="eyebrow">Ürünlerimiz</span><h2>Evinize uygun mobilyayı bulun.</h2></div></div>
+  <div class="filters">
+    <select id="fc"><option value="">Kategori</option></select>
+    <select id="fp"><option value="">Fiyat aralığı</option><option value="1">20.000 ₺ altı</option><option value="2">20.000 – 50.000 ₺</option><option value="3">50.000 ₺ üstü</option></select>
+    <label><input type="checkbox" id="fs" style="width:auto"> Stokta var</label>
+    <span class="n" id="cnt"></span>
+  </div>
+  <div class="grid" id="gr"></div>
+  <div class="more"><button class="btn" id="mb">Daha fazla göster</button></div>
+</div></section>
+
+<section id="magaza"><div class="wrap store">
+  <div class="rv"><span class="eyebrow">Mağazamız</span><h2>Bizi ziyaret edin.</h2>
+    <dl><dt>Adres</dt><dd>[ADRES BURAYA]</dd><dt>Saatler</dt><dd>Pzt–Cmt 09:00 – 19:00</dd><dt>Telefon</dt><dd>[TELEFON]</dd><dt>Instagram</dt><dd><a href="https://www.instagram.com/atmacamobilya" style="color:var(--tx)">@atmacamobilya</a></dd></dl>
+    <a class="btn gold" href="https://www.google.com/maps/search/Atmaca+Mobilya" target="_blank" rel="noopener">Yol Tarifi Al</a>
+  </div>
+  <div class="rv"><span class="eyebrow">İletişim</span>
+    <form action="https://formspree.io/f/FORM_KODUNUZ" method="POST"><input name="ad" placeholder="Adınız" required><input name="telefon" placeholder="Telefon" required><textarea name="mesaj" rows="4" placeholder="Mesajınız"></textarea><button class="btn gold">Gönder</button></form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="star">✦</div><div class="big gt">ATMACA MOBİLYA</div>
+  <p>Premium mobilya &amp; ev dekorasyonu</p>
+  <div class="links"><a href="#urunler">Ürünler</a><a href="#koleksiyon">Koleksiyonlar</a><a href="#neden">Hakkımızda</a><a href="#magaza">İletişim</a><a href="https://www.instagram.com/atmacamobilya">Instagram</a></div>
+  <small>© 2026 Atmaca Mobilya. Tüm hakları saklıdır.</small>
+</div></footer>
+
+<script>
+const WA="90XXXXXXXXXX"; // WhatsApp numaranızı yazın (başında + olmadan)
+const CATS={"Salon":["Konfor, şıklıkla buluşuyor.",25],"Yatak Odası":["Huzurlu geceler için tasarlandı.",35],"Yemek Odası":["Sofralar için zarif çözümler.",18],"Genç & Çocuk":["Neşeli ve dayanıklı odalar.",200],"Mutfak":["Pratik ve şık mutfak mobilyaları.",150]};
+const P=[
+["Milano Koltuk Takımı","Salon",42500,"240×90×85 cm",1,"Yeni"],["Roma Köşe Koltuk","Salon",58900,"300×210×85 cm",1,"Çok Satan"],["Venedik TV Ünitesi","Salon",14900,"180×40×50 cm",1,""],["Sorrento Berjer","Salon",9800,"80×80×95 cm",0,""],
+["Aria Yatak Odası Takımı","Yatak Odası",74000,"Karyola + 2 komodin + şifonyer",1,"Çok Satan"],["Luna Karyola","Yatak Odası",21500,"160×200 cm",1,""],["Selin Gardırop","Yatak Odası",32000,"220×60×230 cm",1,"İndirimde"],["Nora Makyaj Masası","Yatak Odası",8900,"100×45×140 cm",1,"Yeni"],
+["Elit Yemek Odası","Yemek Odası",49500,"Masa + 6 sandalye",1,""],["Palmira Konsol","Yemek Odası",12800,"140×35×80 cm",1,""],["Ada Genç Odası","Genç & Çocuk",38000,"Yatak + dolap + çalışma masası",1,"Yeni"],["Mina Mutfak Masası Seti","Mutfak",16500,"Masa + 4 sandalye",0,""]];
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString("tr-TR")+" ₺";
+const hue=c=>({"Salon":38,"Yatak Odası":28,"Yemek Odası":45,"Genç & Çocuk":200,"Mutfak":150}[c]);
+const bg=c=>`linear-gradient(135deg,hsl(${hue(c)} 40% 14%),hsl(${hue(c)} 55% 28%) 55%,hsl(${hue(c)} 35% 10%))`;
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+["#sc","#fc"].forEach(s=>Object.keys(CATS).forEach(c=>$(s).add(new Option(c,c))));
+document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa(a.dataset.wa));
+// intro
+const intro=$("#intro"),hide=()=>intro.classList.add("off");
+setTimeout(hide,2800);intro.onclick=hide;
+// glow
+addEventListener("pointermove",e=>{const g=$("#glow");g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
+// collections
+const cl=$("#cl");Object.entries(CATS).slice(0,4).forEach(([k,v],i)=>{const li=document.createElement("li");li.innerHTML=`<h3>${k}</h3><p>${v[0]} Koleksiyonu inceleyin.</p><a href="#urunler" data-c="${k}">Koleksiyonu Gör →</a>`;li.onmouseenter=li.onclick=()=>{[...cl.children].forEach(x=>x.classList.remove("on"));li.classList.add("on");$("#pic").style.background=bg(k);$("#pt").textContent=k};cl.append(li)});
+cl.firstChild.onclick();
+cl.onclick=e=>{const c=e.target.dataset.c;if(c){$("#fc").value=c;draw(true)}};
+// cards
+const card=p=>`<article class="card"><div class="ph" style="background:${bg(p[1])}"><b>${p[0][0]}</b>${p[5]?`<span class="tag">${p[5]}</span>`:""}</div><em>${p[1]}</em><h3>${p[0]}</h3><small>${p[3]}${p[4]?"":" · Tükendi"}</small><div class="row"><span class="pr">${fmt(p[2])}</span><a href="${wa("Merhaba, "+p[0]+" hakkında bilgi almak istiyorum.")}" target="_blank" rel="noopener">WhatsApp'tan Sor</a></div></article>`;
+$("#ft").innerHTML=[P[0],P[4],P[1]].map(card).join("");
+let shown=6;
+const pr=p=>p<20000?"1":p<=50000?"2":"3";
+function draw(reset){if(reset)shown=6;const c=$("#fc").value,f=$("#fp").value,s=$("#fs").checked;
+const L=P.filter(p=>(!c||p[1]==c)&&(!f||pr(p[2])==f)&&(!s||p[4]));
+$("#gr").innerHTML=L.slice(0,shown).map(card).join("");$("#cnt").textContent=`${L.length} üründen ${Math.min(shown,L.length)}'i gösteriliyor`;$("#mb").style.display=L.length>shown?"":"none";obs()}
+["#fc","#fp","#fs"].forEach(s=>$(s).onchange=()=>draw(true));
+$("#mb").onclick=()=>{shown+=6;draw()};
+$("#go").onclick=()=>{$("#fc").value=$("#sc").value;$("#fp").value=$("#sp").value;$("#fs").checked=!!$("#ss").value;draw(true);location.hash="#urunler"};
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+function obs(){document.querySelectorAll(".card:not(.in),.rv:not(.in)").forEach((el,i)=>{el.style.transitionDelay=(i%3)*.12+"s";io.observe(el)})}
+draw(true);
+</script>
+</body>
+</html>
