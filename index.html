@@ -97,6 +97,31 @@ header a:hover{color:var(--g2)}
 .card .row a{font-size:14px;border-bottom:1px solid var(--g1)}
 .feat .card:nth-child(2){margin-top:60px}
 .more{text-align:center;margin-top:50px}
+/* gallery */
+.gal{columns:4;column-gap:14px}
+@media(max-width:1000px){.gal{columns:3}}
+@media(max-width:640px){.gal{columns:2}}
+.gi{break-inside:avoid;margin-bottom:14px;position:relative;overflow:hidden;border:1px solid var(--ln);cursor:pointer;background:#0a0a0a;opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.gi.in{opacity:1;transform:none}
+.gi img,.gi video{width:100%;display:block;transition:transform .7s ease,filter .5s;filter:grayscale(.2) brightness(.9)}
+.gi:hover img,.gi:hover video{transform:scale(1.05);filter:none}
+.gi .pl{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 55%,#0009);pointer-events:none}
+.gi .pl b{width:54px;height:54px;border-radius:50%;border:1px solid #fff8;background:#000a;display:grid;place-items:center;color:var(--g2);font-size:16px;font-weight:400;transition:.3s}
+.gi:hover .pl b{border-color:var(--g1);transform:scale(1.08)}
+.gi:after{content:"";position:absolute;inset:0;border:1px solid transparent;transition:.4s;pointer-events:none}
+.gi:hover:after{border-color:#c9a24a88}
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:95;background:#000f;display:none;align-items:center;justify-content:center;flex-direction:column;backdrop-filter:blur(8px)}
+#lb.on{display:flex}
+#lb img,#lb video{max-width:88vw;max-height:80vh;border:1px solid var(--ln);background:#000;box-shadow:0 30px 90px #000}
+#lb .x{position:absolute;top:18px;right:26px;font:300 34px/1 Jost;cursor:pointer;color:#fffc;transition:.3s;display:inline-block}
+#lb .x:hover{color:var(--g2);transform:rotate(90deg)}
+#lb .nv{position:absolute;top:50%;transform:translateY(-50%);font:300 44px/1 Jost;padding:18px;cursor:pointer;color:#fff9;user-select:none;transition:.3s}
+#lb .nv:hover{color:var(--g2)}
+#lb .pv{left:8px}
+#lb .nx{right:8px}
+#lb .cnt{position:absolute;bottom:24px;font-size:13px;letter-spacing:.18em;color:var(--mu)}
+@media(max-width:640px){#lb .nv{padding:10px;font-size:34px}}
 /* store */
 .store{display:grid;grid-template-columns:1fr 1fr;gap:60px}
 .store h2{font-size:clamp(34px,5vw,60px);margin-bottom:24px}
@@ -124,7 +149,7 @@ footer small{display:block;margin-top:40px;color:#6b665e}
 <div id="intro"><div class="beam"></div><div class="star">✦</div><h1 class="gt">ATMACA MOBİLYA</h1><hr><i>Premium mobilya &amp; ev dekorasyonu</i></div>
 
 <header>
-  <nav><a href="#koleksiyon">Koleksiyonlar</a><a href="#urunler">Ürünler</a><a href="#magaza">Mağaza</a></nav>
+  <nav><a href="#koleksiyon">Koleksiyonlar</a><a href="#urunler">Ürünler</a><a href="#galeri">Galeri</a><a href="#magaza">Mağaza</a></nav>
   <a class="logo" href="#"><small>✦</small>ATMACA MOBİLYA</a>
   <nav><a href="#neden">Hakkımızda</a><a href="#magaza">Proje &amp; Toplu Sipariş</a><a class="cta" href="#magaza">İletişim</a></nav>
 </header>
@@ -173,9 +198,14 @@ footer small{display:block;margin-top:40px;color:#6b665e}
   <div class="more"><button class="btn" id="mb">Daha fazla göster</button></div>
 </div></section>
 
+<section id="galeri"><div class="wrap">
+  <div class="head rv"><div><span class="eyebrow">Galeri</span><h2>Atmaca Mobilya'dan kareler.</h2></div><span style="color:var(--mu);font-size:14px">41 fotoğraf · 2 video</span></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
 <section id="magaza"><div class="wrap store">
   <div class="rv"><span class="eyebrow">Mağazamız</span><h2>Bizi ziyaret edin.</h2>
-    <dl><dt>Adres</dt><dd>[ADRES BURAYA]</dd><dt>Saatler</dt><dd>Pzt–Cmt 09:00 – 19:00</dd><dt>Telefon</dt><dd>[TELEFON]</dd><dt>Instagram</dt><dd><a href="https://www.instagram.com/atmacamobilya" style="color:var(--tx)">@atmacamobilya</a></dd></dl>
+    <dl><dt>Adres</dt><dd>[ADRES BURAYA]</dd><dt>Saatler</dt><dd>Pzt–Cmt 09:00 – 19:00</dd><dt>Telefon</dt><dd>Ömer Atmaca · <a href="tel:+905466471492" style="color:var(--tx)">+90 546 647 14 92</a></dd><dt>Instagram</dt><dd><a href="https://www.instagram.com/atmacamobilya_" style="color:var(--tx)" target="_blank" rel="noopener">@atmacamobilya_</a></dd></dl>
     <a class="btn gold" href="https://www.google.com/maps/search/Atmaca+Mobilya" target="_blank" rel="noopener">Yol Tarifi Al</a>
   </div>
   <div class="rv"><span class="eyebrow">İletişim</span>
@@ -187,12 +217,14 @@ footer small{display:block;margin-top:40px;color:#6b665e}
 <footer><div class="wrap">
   <div class="star">✦</div><div class="big gt">ATMACA MOBİLYA</div>
   <p>Premium mobilya &amp; ev dekorasyonu</p>
-  <div class="links"><a href="#urunler">Ürünler</a><a href="#koleksiyon">Koleksiyonlar</a><a href="#neden">Hakkımızda</a><a href="#magaza">İletişim</a><a href="https://www.instagram.com/atmacamobilya">Instagram</a></div>
+  <div class="links"><a href="#urunler">Ürünler</a><a href="#koleksiyon">Koleksiyonlar</a><a href="#galeri">Galeri</a><a href="#neden">Hakkımızda</a><a href="#magaza">İletişim</a><a href="https://www.instagram.com/atmacamobilya_" target="_blank" rel="noopener">Instagram</a></div>
   <small>© 2026 Atmaca Mobilya. Tüm hakları saklıdır.</small>
 </div></footer>
 
+<div id="lb"><span class="x" id="lbx">×</span><span class="nv pv" id="lbp">‹</span><span class="nv nx" id="lbn">›</span><div id="lbm"></div><span class="cnt" id="lbc"></span></div>
+
 <script>
-const WA="90XXXXXXXXXX"; // WhatsApp numaranızı yazın (başında + olmadan)
+const WA="905466471492"; // WhatsApp numarası (Ömer Atmaca, başında + olmadan)
 const CATS={"Salon":["Konfor, şıklıkla buluşuyor.",25],"Yatak Odası":["Huzurlu geceler için tasarlandı.",35],"Yemek Odası":["Sofralar için zarif çözümler.",18],"Genç & Çocuk":["Neşeli ve dayanıklı odalar.",200],"Mutfak":["Pratik ve şık mutfak mobilyaları.",150]};
 const P=[
 ["Milano Koltuk Takımı","Salon",42500,"240×90×85 cm",1,"Yeni"],["Roma Köşe Koltuk","Salon",58900,"300×210×85 cm",1,"Çok Satan"],["Venedik TV Ünitesi","Salon",14900,"180×40×50 cm",1,""],["Sorrento Berjer","Salon",9800,"80×80×95 cm",0,""],
@@ -224,10 +256,31 @@ $("#gr").innerHTML=L.slice(0,shown).map(card).join("");$("#cnt").textContent=`${
 ["#fc","#fp","#fs"].forEach(s=>$(s).onchange=()=>draw(true));
 $("#mb").onclick=()=>{shown+=6;draw()};
 $("#go").onclick=()=>{$("#fc").value=$("#sc").value;$("#fp").value=$("#sp").value;$("#fs").checked=!!$("#ss").value;draw(true);location.hash="#urunler"};
+// gallery
+const GAL=["IMG-20261208-WA0002.jpg","IMG-20261208-WA0003.jpg","IMG-20261208-WA0004.jpg","IMG-20261208-WA0005.jpg","IMG-20261208-WA0007.jpg","IMG-20261208-WA0009.jpg","IMG-20261208-WA0011.jpg","IMG-20261208-WA0012.jpg","IMG-20261208-WA0013.jpg","IMG-20261208-WA0014.jpg","IMG-20261208-WA0015.jpg","IMG-20261208-WA0016.jpg","IMG-20261208-WA0017.jpg","IMG-20261208-WA0018.jpg","IMG-20261208-WA0019.jpg","IMG-20261208-WA0020.jpg","IMG-20261208-WA0021.jpg","IMG-20261208-WA0022.jpg","IMG-20261208-WA0023.jpg","IMG-20261208-WA0024.jpg","IMG-20261208-WA0025.jpg","IMG-20261208-WA0026.jpg","IMG-20261208-WA0027.jpg","IMG-20261208-WA0028.jpg","IMG-20261208-WA0029.jpg","IMG-20261208-WA0030.jpg","IMG-20261208-WA0031.jpg","IMG-20261208-WA0032.jpg","IMG-20261208-WA0033.jpg","IMG-20261208-WA0034.jpg","IMG-20261208-WA0035.jpg","IMG-20261208-WA0036.jpg","IMG-20261208-WA0037.jpg","IMG-20261208-WA0038.jpg","IMG-20261208-WA0039.jpg","IMG-20261208-WA0040.jpg","IMG-20261208-WA0041.jpg","IMG-20261208-WA0042.jpg","IMG-20261208-WA0043.jpg","IMG-20261208-WA0046.jpg","IMG-20261208-WA0047.jpg","VID-20261208-WA0044.mp4","VID-20261208-WA0045.mp4"];
+const gal=$("#gal");
+GAL.forEach((f,i)=>{
+  const d=document.createElement("div");d.className="gi"+(f.endsWith(".mp4")?" vid":"");
+  d.innerHTML=f.endsWith(".mp4")
+    ?`<video src="images/${f}" preload="metadata" muted playsinline></video><div class="pl"><b>▶</b></div>`
+    :`<img src="images/${f}" alt="Atmaca Mobilya galeri ${i+1}" loading="lazy">`;
+  d.onclick=()=>lbGo(i);gal.append(d);
+});
+let lx=0;
+function lbRender(){const f=GAL[lx];$("#lbm").innerHTML=f.endsWith(".mp4")?`<video src="images/${f}" controls autoplay playsinline></video>`:`<img src="images/${f}" alt="Atmaca Mobilya ${lx+1}">`;$("#lbc").textContent=`${lx+1} / ${GAL.length}`}
+function lbGo(i){lx=(i+GAL.length)%GAL.length;lbRender();$("#lb").classList.add("on");document.body.style.overflow="hidden"}
+function lbClose(){$("#lb").classList.remove("on");$("#lbm").innerHTML="";document.body.style.overflow=""}
+function lbStep(n){lbGo(lx+n)}
+$("#lbx").onclick=lbClose;$("#lbp").onclick=()=>lbStep(-1);$("#lbn").onclick=()=>lbStep(1);
+$("#lb").onclick=e=>{if(e.target.id==="lb")lbClose()};
+addEventListener("keydown",e=>{if(!$("#lb").classList.contains("on"))return;if(e.key==="Escape")lbClose();if(e.key==="ArrowLeft")lbStep(-1);if(e.key==="ArrowRight")lbStep(1)});
+let tx=0;
+$("#lb").addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+$("#lb").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)lbStep(dx<0?1:-1)},{passive:true});
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-function obs(){document.querySelectorAll(".card:not(.in),.rv:not(.in)").forEach((el,i)=>{el.style.transitionDelay=(i%3)*.12+"s";io.observe(el)})}
-draw(true);
+function obs(){document.querySelectorAll(".card:not(.in),.rv:not(.in),.gi:not(.in)").forEach((el,i)=>{el.style.transitionDelay=(i%3)*.12+"s";io.observe(el)})}
+draw(true);obs();
 </script>
 </body>
 </html>
