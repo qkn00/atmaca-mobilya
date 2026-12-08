@@ -28,8 +28,8 @@ label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase
 .btn.danger:hover{background:#e08a7a1a}
 /* login */
 #login{max-width:520px;margin:0 auto;padding:70px 22px}
-#login .logo{text-align:center;font-family:'Bodoni Moda',serif;letter-spacing:.18em;font-size:20px;margin-bottom:6px}
-#login .logo small{display:block;color:var(--g1);font-size:12px;margin-bottom:4px}
+#login .logo{text-align:center;margin-bottom:6px}
+.logo img{display:block;height:64px;margin:0 auto}
 #login h1{text-align:center;font-size:30px;margin:26px 0 8px}
 #login .sub{text-align:center;color:var(--mu);font-size:14px;margin-bottom:30px}
 .fld{margin-bottom:16px}
@@ -43,8 +43,7 @@ label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase
 #loginMsg.ok{color:var(--ok)}
 /* panel */
 header{position:sticky;top:0;z-index:30;background:#050505ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--ln);padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-header .logo{font-family:'Bodoni Moda',serif;letter-spacing:.14em;font-size:15px}
-header .logo small{color:var(--g1);margin-right:6px}
+header .logo{display:flex;align-items:center}
 header .who{color:var(--mu);font-size:13px;margin-left:auto}
 .tabs{display:flex;gap:6px;padding:16px 20px 0;flex-wrap:wrap;max-width:1060px;margin:0 auto}
 .tabs button{background:none;border:1px solid transparent;color:var(--mu);padding:10px 18px;font-size:14px;letter-spacing:.04em;transition:.25s}
@@ -92,7 +91,10 @@ section.tab.on{display:block;animation:fade .3s}
 .gitem img,.gitem video{width:100%;height:100%;object-fit:cover}
 .gitem button{position:absolute;right:6px;top:6px;background:#000c;border:1px solid #e08a7a88;color:var(--bad);width:26px;height:26px;font-size:14px;line-height:1;opacity:0;transition:.2s}
 .gitem:hover button{opacity:1}
-.gitem .vn{position:absolute;left:6px;bottom:6px;background:#000c;font-size:10px;padding:2px 7px;letter-spacing:.06em}
+.gitem .vn{position:absolute;left:6px;top:6px;background:#000c;font-size:10px;padding:2px 7px;letter-spacing:.06em}
+.gitem .gcat{position:absolute;left:5px;right:5px;bottom:5px;font-size:10px;padding:5px 6px;background:#000d;border:1px solid var(--ln);color:var(--tx);width:auto;opacity:.92;transition:.2s}
+.gitem .gcat:focus{opacity:1;border-color:var(--g1);outline:0}
+@media(hover:none){.gitem button{opacity:1}}
 /* contact */
 .cform{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
 .cform .full{grid-column:1/-1}
@@ -119,7 +121,7 @@ section.tab.on{display:block;animation:fade .3s}
 <body>
 
 <div id="login">
-  <div class="logo"><small>✦</small>ATMACA MOBİLYA</div>
+  <div class="logo"><img src="logo.svg" alt="Atmaca Mobilya"></div>
   <h1>Yönetim Paneli</h1>
   <p class="sub">Ürünleri, fiyatları, görselleri ve iletişim bilgilerini buradan yönetin.</p>
 
@@ -146,7 +148,7 @@ section.tab.on{display:block;animation:fade .3s}
 
 <div id="app" hidden>
   <header>
-    <div class="logo"><small>✦</small>ATMACA · YÖNETİM</div>
+    <div class="logo"><img src="logo.svg" alt="Atmaca Mobilya" style="height:38px"></div>
     <a class="btn sm" href="./" target="_blank" rel="noopener">Siteyi Gör ↗</a>
     <span class="who" id="who"></span>
     <button class="btn sm" id="logout">Çıkış</button>
@@ -213,7 +215,12 @@ section.tab.on{display:block;animation:fade .3s}
       <div class="gtools">
         <label>Görsel / video yükle (çoklu seçilebilir)</label>
         <input type="file" id="gFiles" accept="image/*,video/*" multiple style="border:1px dashed var(--ln);padding:12px">
-        <p>Görseller otomatik olarak 1600px'e küçültülür. Videoda sınırlama: en fazla 20 MB. Yüklenen dosyalar <b>Kaydet ve Yayınla</b> ile siteye düşer.</p>
+        <div style="margin-top:14px">
+          <label>Kategori (tüm seçilenlere uygulanır)</label>
+          <input id="gCat" list="gCatList" placeholder="örn. Kapı, Mutfak, Parke…">
+          <datalist id="gCatList"></datalist>
+        </div>
+        <p>Görseller 1200px WebP'ye küçültülür (büyük görünümler için 1920px hero çifti üretilir). Videoda sınırlama: en fazla 20 MB. Yüklenen dosyalar <b>Kaydet ve Yayınla</b> ile siteye düşer.</p>
       </div>
       <div class="ggrid" id="ggrid"></div>
     </section>
@@ -271,7 +278,7 @@ function toast(msg,err){const t=$("#toast");t.textContent=msg;t.className=err?"o
 
 // ---------- dosya hazırlama ----------
 function fileToB64(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result.split(",")[1]);fr.onerror=rej;fr.readAsDataURL(file)})}
-async function compressImage(file,max=1600,q=.82){
+async function makeCanvas(file,max){
   const url=URL.createObjectURL(file);
   try{
     const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
@@ -279,17 +286,26 @@ async function compressImage(file,max=1600,q=.82){
     if(Math.max(w,h)>max){const r=max/Math.max(w,h);w=Math.round(w*r);h=Math.round(h*r)}
     const c=document.createElement("canvas");c.width=w;c.height=h;
     c.getContext("2d").drawImage(img,0,0,w,h);
-    const dataUrl=c.toDataURL("image/jpeg",q);
-    return {b64:dataUrl.split(",")[1],name:file.name.replace(/\.[^.]+$/,"")+".jpg"};
+    return c;
   }finally{URL.revokeObjectURL(url)}
+}
+const canvasToB64=(c,q)=>{let d=c.toDataURL("image/webp",q);if(!d.startsWith("data:image/webp"))d=c.toDataURL("image/jpeg",q);return d.split(",")[1]};
+// base 1200px + hero 1920px WebP çifti üretir → [{path,b64},...]
+async function prepImagePair(file){
+  const stem=file.name.replace(/\.[^.]+$/,"").replace(/[^a-zA-Z0-9._-]/g,"_")||"gorsel";
+  const base=canvasToB64(await makeCanvas(file,1200),.82);
+  const hero=canvasToB64(await makeCanvas(file,1920),.86);
+  const id=Date.now().toString(36);
+  const bName=`${stem}-${id}.webp`,hName=`${stem}-${id}-hero.webp`;
+  return [{path:"images/"+bName,b64:base,fileName:bName},{path:"images/"+hName,b64:hero,fileName:hName}];
 }
 async function prepareFile(file,isVideo){
   if(isVideo){
     if(file.size>20*1024*1024)throw new Error(file.name+": video 20 MB sınırını aşıyor");
     return {b64:await fileToB64(file),name:file.name.replace(/\s+/g,"-")};
   }
-  const r=await compressImage(file);
-  return r;
+  const pair=await prepImagePair(file);
+  return {b64:pair[0].b64,name:pair[0].fileName,hero:pair[1]};
 }
 const uniqueName=name=>`P-${Date.now()}-${name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
 
@@ -346,10 +362,10 @@ $("#e_clearimg").onclick=()=>{EDITS.clearImg=true;$("#e_prev").hidden=true;$("#e
 $("#e_file").onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{
-    const{b64,name}=await compressImage(f);
-    EDITS.pendingImg={b64,name:uniqueName(name)};
-    const prev=$("#e_prev");prev.src="data:image/jpeg;base64,"+b64;prev.hidden=false;
-    $("#e_imgnote").textContent="Yeni görsel hazır: "+f.name+" (Kaydet ile yüklenir)";
+    const pair=await prepImagePair(f);
+    EDITS.pendingImg={b64:pair[0].b64,name:pair[0].fileName,hero:pair[1]};
+    const prev=$("#e_prev");prev.src="data:image/webp;base64,"+pair[0].b64;prev.hidden=false;
+    $("#e_imgnote").textContent="Yeni görsel hazır: "+pair[0].fileName+" (1200px WebP — Kaydet ile yüklenir)";
     $("#e_clearimg").style.display="";
   }catch(err){toast("Görsel hatası: "+err.message,true)}
 };
@@ -360,7 +376,11 @@ $("#e_save").onclick=async()=>{
   const old=EDITS.idx>=0?DATA.products[EDITS.idx]:null;
   p.img=old?old.img||"":"";
   if(EDITS.clearImg)p.img="";
-  if(EDITS.pendingImg){QUEUE.push({path:"images/"+EDITS.pendingImg.name,b64:EDITS.pendingImg.b64});p.img=EDITS.pendingImg.name}
+  if(EDITS.pendingImg){
+    QUEUE.push({path:"images/"+EDITS.pendingImg.name,b64:EDITS.pendingImg.b64,fileName:EDITS.pendingImg.name});
+    if(EDITS.pendingImg.hero)QUEUE.push({path:EDITS.pendingImg.hero.path,b64:EDITS.pendingImg.hero.b64,fileName:EDITS.pendingImg.hero.fileName});
+    p.img=EDITS.pendingImg.name;
+  }
   if(EDITS.idx>=0)DATA.products[EDITS.idx]=p;else DATA.products.push(p);
   setDirty(true);renderProds();$("#editor").classList.remove("on");
   toast(EDITS.pendingImg?"Görsel kuyruğa alındı — 'Kaydet ve Yayınla' ile yayına girer":"Ürün kaydedildi (yayın için kaydedin)");
@@ -400,13 +420,23 @@ document.addEventListener("click",e=>{
 });
 
 // ---------- galeri ----------
+const GSUGG=["Kapı","Mutfak","Parke","Mobilya","Salon","Dekorasyon","Yatak Odası","Genel"];
 function renderGal(){
-  $("#ggrid").innerHTML=(DATA.gallery||[]).map((f,i)=>{
+  const list=DATA.gallery||[];
+  const cats=[...new Set([...GSUGG,...list.map(g=>g.c).filter(Boolean)])];
+  $("#gCatList").innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join("");
+  $("#ggrid").innerHTML=list.map((g,i)=>{
+    const f=typeof g==="string"?g:g.f,c=(typeof g==="string"?"":g.c)||"";
     const v=/\.mp4$/i.test(f);
     const media=v?`<video src="images/${esc(f)}" muted preload="metadata"></video>`:`<img src="images/${esc(f)}" alt="" loading="lazy">`;
-    return `<div class="gitem">${media}${v?'<span class="vn">▶ video</span>':""}<button data-gd="${i}" title="Listeden çıkar">×</button></div>`;
+    const sel=`<select class="gcat" data-gs="${i}"><option value="">— kategori —</option>${cats.map(x=>`<option value="${esc(x)}"${x===c?" selected":""}>${esc(x)}</option>`).join("")}</select>`;
+    return `<div class="gitem">${media}${v?'<span class="vn">▶ video</span>':""}<button data-gd="${i}" title="Listeden çıkar">×</button>${sel}</div>`;
   }).join("")||`<p style="color:var(--mu)">Galeri boş.</p>`;
 }
+document.addEventListener("change",e=>{
+  const gs=e.target.dataset&&e.target.dataset.gs;
+  if(gs!==undefined&&DATA.gallery[+gs]){DATA.gallery[+gs].c=e.target.value;setDirty(true)}
+});
 document.addEventListener("click",e=>{
   const gd=e.target.closest("[data-gd]");if(!gd)return;
   const i=+gd.dataset.gd;
@@ -416,17 +446,25 @@ document.addEventListener("click",e=>{
 });
 $("#gFiles").onchange=async e=>{
   const files=[...e.target.files];if(!files.length)return;
+  const cat=($("#gCat")&&$("#gCat").value.trim())||"";
   let ok=0;
   for(const f of files){
     try{
       const isV=/^video\//.test(f.type);
-      const{b64,name}=await prepareFile(f,isV);
-      QUEUE.push({path:"images/"+uniqueName(name),b64,fileName:uniqueName(name)});
-      DATA.gallery.push(QUEUE[QUEUE.length-1].fileName);ok++;
+      if(isV){
+        const{b64,name}=await prepareFile(f,isV);
+        const nm=uniqueName(name);
+        QUEUE.push({path:"images/"+nm,b64,fileName:nm});
+        DATA.gallery.push({f:nm,c:cat});ok++;
+      }else{
+        const pair=await prepImagePair(f);
+        pair.forEach(p=>QUEUE.push(p));
+        DATA.gallery.push({f:pair[0].fileName,c:cat});ok++;
+      }
     }catch(err){toast(err.message,true)}
   }
   e.target.value="";
-  if(ok){setDirty(true);renderGal();toast(`${ok} dosya kuyruğa alındı — "Kaydet ve Yayınla" ile yayına girer`)}
+  if(ok){setDirty(true);renderGal();toast(`${ok} dosya kuyruğa alındı${cat?` (${cat})`:""} — "Kaydet ve Yayınla" ile yayına girer`)}
 };
 
 // ---------- iletişim ----------
@@ -482,7 +520,8 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
 async function loadData(rerender){
   const f=await getFile("data.json");
   SHA=f.sha;DATA=JSON.parse(f.text);
-  DATA.products=DATA.products||[];DATA.categories=DATA.categories||[];DATA.gallery=DATA.gallery||[];DATA.contact=DATA.contact||{};
+  DATA.products=DATA.products||[];DATA.categories=DATA.categories||[];DATA.contact=DATA.contact||{};
+  DATA.gallery=(DATA.gallery||[]).map(g=>typeof g==="string"?{f:g,c:""}:g);
   DIRTY=false;QUEUE=[];
   renderCats();renderProds();renderGal();renderContact();setDirty(false);
   if(rerender)toast("Veri yeniden yüklendi");

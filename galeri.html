@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeri | Atmaca Mobilya</title>
+<meta name="description" content="Atmaca Mobilya galerisi: kapı, parke, mobilya ve dekorasyon çalışmalarımızdan kareler.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--tx:#f2ece0;--mu:#9a948a;--g1:#c9a24a;--g2:#f1d98a;--ln:#ffffff1a;--gold:linear-gradient(135deg,var(--g1),var(--g2) 50%,var(--g1))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:300 16px/1.7 Jost,sans-serif;overflow-x:hidden;min-height:100vh}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Bodoni Moda',serif;font-weight:400;line-height:1.1}
+.eyebrow{font-family:'Bodoni Moda',serif;font-style:italic;color:var(--g1);margin-bottom:14px;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.btn{display:inline-block;padding:14px 28px;font-size:14px;letter-spacing:.04em;border:1px solid #fff8;cursor:pointer;background:none;color:var(--tx);font-family:inherit;transition:.3s}
+.btn:hover{background:#fff1}
+.btn.gold{background:var(--gold);color:#111;border-color:transparent;font-weight:500}
+.gt{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+#glow{position:fixed;width:260px;height:260px;border-radius:50%;background:radial-gradient(#c9a24a55,transparent 70%);filter:blur(24px);pointer-events:none;z-index:1;transform:translate(-50%,-50%);left:-300px;top:-300px;transition:left .25s ease-out,top .25s ease-out}
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding:16px 28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:14px;background:linear-gradient(#000c,transparent)}
+header nav{display:flex;gap:28px;align-items:center}
+header nav:last-child{justify-content:flex-end}
+header a:hover{color:var(--g2)}
+.logo{text-align:center}
+.logo img{height:56px;display:block;margin:0 auto}
+.cta{border:1px solid #fff8;padding:10px 20px}
+@media(max-width:820px){header nav a:not(.cta){display:none}header{grid-template-columns:1fr auto}header nav:first-child{display:none}.logo{text-align:left}.logo img{margin:0;height:44px}}
+/* page head */
+.page{padding:150px 0 40px;text-align:center}
+.page h1{font-size:clamp(42px,7vw,84px)}
+.page .rule{width:130px;height:1px;background:var(--gold);margin:22px auto 0;position:relative}
+.page .rule:after{content:"✦";position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:var(--bg);color:var(--g1);font-size:13px;padding:0 14px;line-height:22px}
+.page .sub{margin-top:18px;color:var(--mu);font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+/* filters */
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:26px 20px 6px;position:sticky;top:78px;background:linear-gradient(#050505ee,#050505d9 70%,transparent);z-index:20;backdrop-filter:blur(6px)}
+.filters button{background:none;border:1px solid var(--ln);color:var(--mu);padding:9px 22px;font:inherit;font-size:13px;letter-spacing:.06em;cursor:pointer;transition:.3s;border-radius:99px}
+.filters button:hover{color:var(--tx);border-color:#fff4}
+.filters button.on{background:var(--gold);color:#111;border-color:transparent;font-weight:500}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,16vw,250px);grid-auto-flow:dense;gap:12px;padding:34px 14px 90px}
+.gi{position:relative;overflow:hidden;border:1px solid var(--ln);cursor:pointer;background:#0a0a0a;opacity:0;transform:translateY(34px) scale(.97);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.gi.in{opacity:1;transform:none}
+.gi.big{grid-column:span 2;grid-row:span 2}
+.gi.tall{grid-row:span 2}
+.gi.wide{grid-column:span 2}
+.gi img,.gi video{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.92) saturate(.95);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .7s}
+.gi:hover img,.gi:hover video{transform:scale(1.07);filter:none}
+.gi .num{position:absolute;top:4px;right:16px;font:italic 400 clamp(40px,4.5vw,64px)/1 'Bodoni Moda',serif;color:transparent;-webkit-text-stroke:1px #ffffff3d;pointer-events:none;transition:.5s;z-index:2}
+.gi:hover .num{-webkit-text-stroke-color:#f1d98acc}
+.gi:after{content:"";position:absolute;inset:9px;border:1px solid transparent;transition:.55s;pointer-events:none;z-index:3}
+.gi:hover:after{border-color:#c9a24a99;box-shadow:inset 0 0 26px #c9a24a22}
+.gi .cap{position:absolute;left:0;right:0;bottom:0;padding:46px 16px 14px;background:linear-gradient(transparent,#000000ea);display:flex;justify-content:space-between;align-items:flex-end;opacity:0;transform:translateY(14px);transition:.5s;pointer-events:none;z-index:2}
+.gi:hover .cap{opacity:1;transform:none}
+.gi .cap em{font:italic 400 clamp(16px,1.4vw,21px)/1.25 'Bodoni Moda',serif;color:var(--tx)}
+.gi .cap i{color:var(--g2);font-style:normal;font-size:17px}
+.gi .pl{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:1}
+.gi .pl b{width:58px;height:58px;border-radius:50%;border:1px solid #f1d98a99;background:#000a;display:grid;place-items:center;color:var(--g2);font-size:15px;font-weight:400;backdrop-filter:blur(6px);transition:.4s;box-shadow:0 8px 30px #000a}
+.gi:hover .pl b{transform:scale(1.12);border-color:var(--g2);box-shadow:0 0 30px #c9a24a55}
+@media(max-width:1000px){.gal{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.gal{grid-template-columns:repeat(2,1fr);gap:9px;padding:24px 9px 70px;grid-auto-rows:clamp(130px,30vw,190px)}.gi.big{grid-column:span 2}.gi .cap{opacity:1;transform:none;padding-top:28px}.gi .cap em{font-size:15px}.filters{top:70px}}
+.empty{grid-column:1/-1;text-align:center;color:var(--mu);padding:70px 0;font-style:italic;font-family:'Bodoni Moda',serif;font-size:22px}
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:95;background:#000f;display:none;align-items:center;justify-content:center;flex-direction:column;backdrop-filter:blur(8px)}
+#lb.on{display:flex}
+#lbm{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;padding:60px 0 6px}
+#lbm img,#lbm video{max-width:86vw;max-height:100%;border:1px solid var(--ln);background:#000;box-shadow:0 30px 90px #000}
+#lb.on #lbm>*{animation:lbIn .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes lbIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+#lb .brand{position:absolute;top:24px;left:26px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mu);z-index:4}
+#lb .brand b{color:var(--g1);font-weight:400;margin-right:6px}
+#lb .x{position:absolute;top:16px;right:24px;font:300 34px/1 Jost;cursor:pointer;color:#fffc;transition:.3s;display:inline-block;z-index:4}
+#lb .x:hover{color:var(--g2);transform:rotate(90deg)}
+#lb .cnt{position:absolute;top:22px;left:50%;transform:translateX(-50%);font:italic 400 17px 'Bodoni Moda',serif;color:var(--g1);letter-spacing:.22em;z-index:4}
+#lb .nv{position:absolute;top:calc(50% - 45px);transform:translateY(-50%);font:300 44px/1 Jost;padding:18px;cursor:pointer;color:#fff9;user-select:none;transition:.3s;z-index:4}
+#lb .nv:hover{color:var(--g2)}
+#lb .pv{left:8px}
+#lb .nx{right:8px}
+#lbstrip{display:flex;gap:8px;overflow-x:auto;padding:10px 48px 18px;width:100%;flex:0 0 auto;scrollbar-width:thin;scrollbar-color:#c9a24a66 transparent}
+#lbstrip::-webkit-scrollbar{height:4px}
+#lbstrip::-webkit-scrollbar-thumb{background:#c9a24a66}
+#lbstrip .th{width:46px;height:60px;object-fit:cover;border:1px solid var(--ln);opacity:.4;cursor:pointer;flex:0 0 auto;transition:.3s;background:#111}
+#lbstrip .th:hover{opacity:.8}
+#lbstrip .th.act{opacity:1;border-color:var(--g1);transform:translateY(-4px);box-shadow:0 6px 18px #c9a24a33}
+@media(max-width:640px){#lb .nv{padding:10px;font-size:34px}#lbstrip{padding:10px 16px 14px}#lb .cnt{top:58px}}
+/* footer */
+footer{padding:70px 0 40px;text-align:center;border-top:1px solid var(--ln)}
+footer .big{font:400 clamp(36px,9vw,110px)/1 'Bodoni Moda',serif;letter-spacing:.08em}
+footer .star{color:var(--g1);font-size:34px}
+footer p{color:var(--mu);margin:14px 0 34px}
+footer .links{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--mu)}
+footer .links a:hover{color:var(--g2)}
+footer small{display:block;margin-top:36px;color:#6b665e}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<header>
+  <nav><a href="index.html#urunler">Ürünler</a><a href="galeri.html">Galeri</a><a href="index.html#magaza">Mağaza</a></nav>
+  <a class="logo" href="index.html"><img src="logo.svg" alt="Atmaca Mobilya"></a>
+  <nav><a href="index.html#neden">Hakkımızda</a><a href="index.html#magaza">Proje &amp; Toplu Sipariş</a><a class="cta" href="index.html#magaza">İletişim</a></nav>
+</header>
+
+<main>
+<div class="page">
+  <span class="eyebrow">Mağazamızdan</span>
+  <h1>Galeri</h1>
+  <div class="rule"></div>
+  <div class="sub" id="galsub"></div>
+</div>
+
+<div class="filters" id="filters"></div>
+<div class="gal" id="gal"></div>
+</main>
+
+<footer><div class="wrap">
+  <div class="star">✦</div><div class="big gt">ATMACA MOBİLYA</div>
+  <p>Premium mobilya &amp; ev dekorasyonu</p>
+  <div class="links"><a href="index.html#urunler">Ürünler</a><a href="galeri.html">Galeri</a><a href="index.html#neden">Hakkımızda</a><a href="index.html#magaza">İletişim</a><a href="https://www.instagram.com/atmacamobilya_" target="_blank" rel="noopener">Instagram</a></div>
+  <small>© 2026 Atmaca Mobilya. Tüm hakları saklıdır.</small>
+</div></footer>
+
+<div id="lb"><span class="brand"><b>✦</b>Atmaca Mobilya · Galeri</span><span class="x" id="lbx">×</span><span class="nv pv" id="lbp">‹</span><span class="cnt" id="lbc"></span><span class="nv nx" id="lbn">›</span><div id="lbm"></div><div id="lbstrip"></div></div>
+
+<script>
+const DEF={gallery:[["IMG-20261208-WA0002.webp",""],["IMG-20261208-WA0003.webp",""],["IMG-20261208-WA0004.webp",""],["IMG-20261208-WA0005.webp",""],
+["IMG-20261208-WA0007.webp",""],["IMG-20261208-WA0009.webp",""],["IMG-20261208-WA0011.webp",""],["IMG-20261208-WA0012.webp",""],
+["IMG-20261208-WA0013.webp",""],["IMG-20261208-WA0014.webp",""],["IMG-20261208-WA0015.webp",""],["IMG-20261208-WA0016.webp",""],
+["IMG-20261208-WA0017.webp",""],["IMG-20261208-WA0018.webp",""],["IMG-20261208-WA0019.webp",""],["IMG-20261208-WA0020.webp",""],
+["IMG-20261208-WA0021.webp",""],["IMG-20261208-WA0022.webp",""],["IMG-20261208-WA0023.webp",""],["IMG-20261208-WA0024.webp",""],
+["IMG-20261208-WA0025.webp",""],["IMG-20261208-WA0026.webp",""],["IMG-20261208-WA0027.webp",""],["IMG-20261208-WA0028.webp",""],
+["IMG-20261208-WA0029.webp",""],["IMG-20261208-WA0030.webp",""],["IMG-20261208-WA0031.webp",""],["IMG-20261208-WA0032.webp",""],
+["IMG-20261208-WA0033.webp",""],["IMG-20261208-WA0034.webp",""],["IMG-20261208-WA0035.webp",""],["IMG-20261208-WA0036.webp",""],
+["IMG-20261208-WA0037.webp",""],["IMG-20261208-WA0038.webp",""],["IMG-20261208-WA0039.webp",""],["IMG-20261208-WA0040.webp",""],
+["IMG-20261208-WA0041.webp",""],["IMG-20261208-WA0042.webp",""],["IMG-20261208-WA0043.webp",""],["IMG-20261208-WA0046.webp",""],
+["IMG-20261208-WA0047.webp",""],["VID-20261208-WA0044.mp4",""],["VID-20261208-WA0045.mp4",""]]};
+let G=DEF.gallery.map(x=>({f:x[0],c:x[1]||""}));
+let FC=""; // aktif filtre ("" = tümü)
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const heroOf=f=>/\.mp4$/i.test(f)?f:f.replace(/(\.[a-z0-9]+)$/i,"-hero$1");
+addEventListener("pointermove",e=>{const g=$("#glow");g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
+// filtreler
+function buildFilters(){
+  const cats=[...new Set(G.map(g=>g.c).filter(Boolean))];
+  const photos=G.filter(g=>!/\.mp4$/i.test(g.f)).length,videos=G.length-photos;
+  $("#galsub").textContent=`${photos} fotoğraf · ${videos} video`;
+  const fl=$("#filters");
+  if(!cats.length){fl.style.display="none";return}
+  const items=[["","Tümü"],...cats.map(c=>[c,c])];
+  fl.innerHTML=items.map(([v,l])=>`<button data-f="${esc(v)}" class="${v===FC?"on":""}">${esc(l)}</button>`).join("");
+  fl.onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;FC=b.dataset.f;buildFilters();build()};
+}
+// ızgara
+function build(){
+  const view=G.map((g,i)=>({g,i})).filter(x=>!FC||x.g.c===FC);
+  const gal=$("#gal");
+  if(!view.length){gal.innerHTML=`<div class="empty">Bu kategoride henüz görsel yok.</div>`;return}
+  gal.innerHTML="";
+  view.forEach(({g,i},k)=>{
+    const isV=/\.mp4$/i.test(g.f);
+    const span=k%7===0?"big":k%7===3?"tall":k%7===5?"wide":"";
+    const src=isV?g.f:(span==="big"?heroOf(g.f):g.f);
+    const d=document.createElement("div");d.className="gi "+span;
+    const num=String(i+1).padStart(2,"0");
+    d.innerHTML=isV
+      ?`<video src="images/${esc(src)}" preload="metadata" muted playsinline></video><div class="pl"><b>▶</b></div>`
+      :`<img src="images/${esc(src)}" alt="Atmaca Mobilya galeri ${num}" loading="lazy">`;
+    d.insertAdjacentHTML("beforeend",`<span class="num">${num}</span><span class="cap"><em>${esc(g.c||"Atmaca Mobilya")}</em><i>↗</i></span>`);
+    d.onclick=()=>lbGo(k);
+    gal.append(d);
+  });
+  buildStrip(view);
+  obs();
+}
+// film şeridi
+let VIEW=[],lx=0;
+function buildStrip(view){VIEW=view;const s=$("#lbstrip");s.innerHTML="";
+  view.forEach(({g},k)=>{
+    const isV=/\.mp4$/i.test(g.f);
+    const t=document.createElement(isV?"video":"img");
+    t.className="th";t.src="images/"+g.f;
+    if(isV){t.muted=true;t.preload="metadata";t.playsInline=true}
+    else t.loading="lazy";
+    t.onclick=e=>{e.stopPropagation();lbGo(k)};
+    s.append(t);
+  });
+}
+// lightbox
+function lbRender(){
+  if(!VIEW.length)return;
+  lx=(lx+VIEW.length)%VIEW.length;
+  const g=VIEW[lx].g;
+  $("#lbm").innerHTML=/\.mp4$/i.test(g.f)?`<video src="images/${esc(g.f)}" controls autoplay playsinline></video>`:`<img src="images/${esc(heroOf(g.f))}" alt="Atmaca Mobilya">`;
+  $("#lbc").textContent=`${String(lx+1).padStart(2,"0")} / ${VIEW.length}`;
+  [...$("#lbstrip").children].forEach((t,i)=>t.classList.toggle("act",i===lx));
+  const a=$("#lbstrip").children[lx];
+  if(a)$("#lbstrip").scrollTo({left:a.offsetLeft-$("#lbstrip").clientWidth/2+a.clientWidth/2,behavior:"smooth"});
+}
+function lbGo(k){lx=k;lbRender();$("#lb").classList.add("on");document.body.style.overflow="hidden"}
+function lbClose(){$("#lb").classList.remove("on");$("#lbm").innerHTML="";document.body.style.overflow=""}
+function lbStep(n){lbGo(lx+n)}
+$("#lbx").onclick=lbClose;$("#lbp").onclick=()=>lbStep(-1);$("#lbn").onclick=()=>lbStep(1);
+$("#lb").onclick=e=>{if(e.target.id==="lb")lbClose()};
+addEventListener("keydown",e=>{if(!$("#lb").classList.contains("on"))return;if(e.key==="Escape")lbClose();if(e.key==="ArrowLeft")lbStep(-1);if(e.key==="ArrowRight")lbStep(1)});
+let tx=0;
+$("#lb").addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+$("#lb").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)lbStep(dx<0?1:-1)},{passive:true});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+function obs(){document.querySelectorAll(".gi:not(.in)").forEach((el,i)=>{el.style.transitionDelay=(i%4)*.1+"s";io.observe(el)})}
+// boot
+async function boot(){
+  try{
+    const r=await fetch("data.json?v="+Date.now(),{cache:"no-store"});
+    if(r.ok){const j=await r.json();if(j.gallery)G=j.gallery.map(x=>Array.isArray(x)?{f:x[0],c:x[1]||""}:(typeof x==="string"?{f:x,c:""}:x))}
+  }catch(e){console.warn("data.json yok, varsayılan veriyle devam",e)}
+  const h=new URLSearchParams(location.search).get("cat");
+  if(h)FC=h;
+  buildFilters();build();
+}
+boot();
+</script>
+</body>
+</html>
