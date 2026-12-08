@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atmaca Mobilya · Yönetim Paneli</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+<link rel="icon" href="logo_svg/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -26,21 +26,21 @@ label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase
 .btn.sm{padding:7px 14px;font-size:12px}
 .btn.danger{border-color:#e08a7a66;color:var(--bad)}
 .btn.danger:hover{background:#e08a7a1a}
-/* login */
-#login{max-width:520px;margin:0 auto;padding:70px 22px}
-#login .logo{text-align:center;margin-bottom:6px}
+/* şifre kapısı + login */
+#gate,#login{max-width:520px;margin:0 auto;padding:70px 22px}
+#gate .logo,#login .logo{text-align:center;margin-bottom:6px}
 .logo img{display:block;height:64px;margin:0 auto}
-#login h1{text-align:center;font-size:30px;margin:26px 0 8px}
-#login .sub{text-align:center;color:var(--mu);font-size:14px;margin-bottom:30px}
+#gate h1,#login h1{text-align:center;font-size:30px;margin:26px 0 8px}
+#gate .sub,#login .sub{text-align:center;color:var(--mu);font-size:14px;margin-bottom:30px}
 .fld{margin-bottom:16px}
 .hint{font-size:13px;color:var(--mu);line-height:1.7;background:#0a0a0a;border:1px solid var(--ln);padding:16px;margin:18px 0}
 .hint a{color:var(--g1);border-bottom:1px solid #c9a24a55}
 .hint ol{padding-left:20px;margin-top:8px}
 .hint li{margin:6px 0}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#loginMsg{font-size:14px;min-height:22px;margin-top:12px}
-#loginMsg.err{color:var(--bad)}
-#loginMsg.ok{color:var(--ok)}
+#loginMsg,#gateMsg{font-size:14px;min-height:22px;margin-top:12px;text-align:center}
+#loginMsg.err,#gateMsg.err{color:var(--bad)}
+#loginMsg.ok,#gateMsg.ok{color:var(--ok)}
 /* panel */
 header{position:sticky;top:0;z-index:30;background:#050505ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--ln);padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 header .logo{display:flex;align-items:center}
@@ -56,7 +56,7 @@ section.tab.on{display:block;animation:fade .3s}
 .tabhead{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
 .tabhead h2{font-size:26px}
 .tabhead p{color:var(--mu);font-size:13px}
-/* product list */
+/* ürün listesi */
 .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .pcard{background:#0a0a0a;border:1px solid var(--ln);padding:14px;display:flex;flex-direction:column;gap:10px}
 .pcard .thumb{aspect-ratio:4/3;background:linear-gradient(135deg,#1a140a,#2a2010);border:1px solid var(--ln);display:grid;place-items:center;font:italic 400 40px 'Bodoni Moda',serif;color:#ffffff2e;overflow:hidden}
@@ -67,7 +67,7 @@ section.tab.on{display:block;animation:fade .3s}
 .pcard .acts{display:flex;gap:8px;margin-top:auto}
 .badge{display:inline-block;font-size:10px;letter-spacing:.08em;padding:2px 9px;border:1px solid var(--ln);color:var(--g1);text-transform:uppercase}
 .badge.off{color:var(--bad);border-color:#e08a7a44}
-/* editor */
+/* editör */
 #editor{background:#0a0a0a;border:1px solid var(--g1);padding:22px;margin-bottom:26px;display:none}
 #editor.on{display:block;animation:fade .3s}
 #editor h3{font-size:22px;margin-bottom:18px}
@@ -76,29 +76,47 @@ section.tab.on{display:block;animation:fade .3s}
 .imgrow{display:flex;gap:14px;align-items:flex-start}
 .imgrow .prev{width:110px;height:82px;object-fit:cover;border:1px solid var(--ln);background:#111;flex:0 0 auto}
 .ebtns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-/* categories */
+/* ürün kategorileri */
 .clist{display:grid;gap:10px}
 .crow{display:flex;gap:10px;align-items:center;background:#0a0a0a;border:1px solid var(--ln);padding:10px 14px}
 .crow input{max-width:280px}
 .crow .cnt{color:var(--mu);font-size:13px;margin-left:auto;white-space:nowrap}
 .addrow{display:flex;gap:10px;margin-bottom:18px}
 .addrow input{max-width:340px}
-/* gallery */
+/* galeri araçları */
 .gtools{background:#0a0a0a;border:1px solid var(--ln);padding:18px;margin-bottom:18px}
 .gtools p{color:var(--mu);font-size:13px;margin-top:10px}
-.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
-.gitem{position:relative;aspect-ratio:3/4;background:#111;border:1px solid var(--ln);overflow:hidden}
-.gitem img,.gitem video{width:100%;height:100%;object-fit:cover}
-.gitem button{position:absolute;right:6px;top:6px;background:#000c;border:1px solid #e08a7a88;color:var(--bad);width:26px;height:26px;font-size:14px;line-height:1;opacity:0;transition:.2s}
-.gitem:hover button{opacity:1}
-.gitem .vn{position:absolute;left:6px;top:6px;background:#000c;font-size:10px;padding:2px 7px;letter-spacing:.06em}
-.gitem .gcat{position:absolute;left:5px;right:5px;bottom:5px;font-size:10px;padding:5px 6px;background:#000d;border:1px solid var(--ln);color:var(--tx);width:auto;opacity:.92;transition:.2s}
-.gitem .gcat:focus{opacity:1;border-color:var(--g1);outline:0}
-@media(hover:none){.gitem button{opacity:1}}
-/* contact */
+.gchips{display:flex;gap:8px;flex-wrap:wrap}
+.gchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ln);background:#111;padding:7px 12px;font-size:13px}
+.gchip i{color:var(--mu);font-style:normal;font-size:11px}
+.gchip button{background:none;border:0;color:var(--bad);font-size:15px;line-height:1;padding:0 2px}
+.gchip button:hover{color:#ff8f7a}
+/* galeri liste */
+.glisthead{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:13px;color:var(--mu);flex-wrap:wrap}
+.glist{display:grid;gap:8px}
+.grow{display:grid;grid-template-columns:auto 56px 1fr auto;gap:12px;align-items:center;background:#0a0a0a;border:1px solid var(--ln);padding:8px 12px}
+.grow.sel{border-color:var(--g1)}
+.gth{width:56px;height:56px;background:#111;border:1px solid var(--ln);overflow:hidden;position:relative;flex:0 0 auto}
+.gth img,.gth video{width:100%;height:100%;object-fit:cover;display:block}
+.gth .vpi{position:absolute;inset:0;display:grid;place-items:center;background:#0009;color:var(--g2);font-size:13px}
+.gmeta{display:grid;grid-template-columns:160px 1fr 120px;gap:8px;min-width:0}
+.gmeta input,.gmeta select{padding:9px 10px;font-size:13px}
+.gunc{display:none}
+.grow.uncat .gunc{display:inline-block;color:var(--bad);border-color:#e08a7a55}
+.gops{display:flex;gap:6px;align-items:center}
+.gops button{background:none;border:1px solid var(--ln);color:var(--mu);width:30px;height:30px;font-size:14px;line-height:1;transition:.2s}
+.gops button:hover{color:var(--tx);border-color:#fff5}
+.gops button.gd{color:var(--bad);border-color:#e08a7a55}
+.gops button.gd:hover{background:#e08a7a1a}
+@media(max-width:760px){
+  .grow{grid-template-columns:auto 48px 1fr;grid-template-areas:"ck th ops" "meta meta meta"}
+  .grow>input{grid-area:ck}.gth{grid-area:th;width:48px;height:48px}.gops{grid-area:ops;justify-self:end}
+  .gmeta{grid-area:meta;grid-template-columns:1fr}
+}
+/* iletişim formu */
 .cform{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
 .cform .full{grid-column:1/-1}
-/* save bar */
+/* kaydet çubuğu */
 .savebar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0a0a0af2;backdrop-filter:blur(10px);border-top:1px solid var(--ln);padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .savebar .st{font-size:14px;color:var(--mu)}
 .savebar .st.dirty{color:var(--g2)}
@@ -120,35 +138,48 @@ section.tab.on{display:block;animation:fade .3s}
 </head>
 <body>
 
-<div id="login">
-  <div class="logo"><img src="logo.svg" alt="Atmaca Mobilya"></div>
+<!-- ŞİFRE KAPISI -->
+<div id="gate" hidden>
+  <div class="logo"><img src="logo_svg/logo.svg" alt="Atmaca Mobilya"></div>
+  <h1>Yönetim Paneli</h1>
+  <p class="sub">Devam etmek için panel şifresini girin.</p>
+  <div class="fld"><label>Şifre</label><input id="pw" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+  <button class="btn gold" id="pwGo" style="width:100%">Giriş Yap</button>
+  <div id="gateMsg"></div>
+</div>
+
+<!-- TOKEN GİRİŞİ -->
+<div id="login" hidden>
+  <div class="logo"><img src="logo_svg/logo.svg" alt="Atmaca Mobilya"></div>
   <h1>Yönetim Paneli</h1>
   <p class="sub">Ürünleri, fiyatları, görselleri ve iletişim bilgilerini buradan yönetin.</p>
 
-  <div class="fld"><label>GitHub Token</label><input id="tok" type="password" placeholder="ghp_ ... veya gho_ ..." autocomplete="off"></div>
+  <div class="fld"><label>GitHub Token</label><input id="tok" type="password" placeholder="github_pat_ ..." autocomplete="off"></div>
   <div class="row2">
     <div class="fld"><label>Sahip (Owner)</label><input id="own" value="qkn00"></div>
     <div class="fld"><label>Depo (Repo)</label><input id="rep" value="atmaca-mobilya"></div>
   </div>
 
   <div class="hint">
-    <strong>Token nasıl alınır? (bir kez, 1 dakika)</strong>
+    <strong>Token nasıl alınır? (bir kez, 2 dakika — ince ayarlı token)</strong>
     <ol>
-      <li><a href="https://github.com/settings/tokens/new?scopes=repo&description=Atmaca%20Panel" target="_blank" rel="noopener">github.com/settings/tokens/new</a> adresini açın</li>
-      <li>Note: <b>Atmaca Panel</b> yazın</li>
-      <li>Scopes altında <b>repo</b> kutusunu işaretleyin</li>
-      <li><b>Generate token</b> deyip çıkan kodu kopyalayıp yukarıya yapıştırın</li>
+      <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> adresini açın</li>
+      <li>Note: <b>Atmaca Panel</b> yazın · Expiration: <b>7 gün</b> gibi kısa bir süre seçin</li>
+      <li>Repository access: <b>Only select repositories</b> → <b>atmaca-mobilya</b></li>
+      <li>Permissions → Repository permissions → <b>Contents: Read and write</b> yapın (diğerleri kapalı kalsın)</li>
+      <li><b>Generate token</b> deyin, çıkan <code>github_pat_...</code> kodunu kopyalayıp yukarıya yapıştırın</li>
     </ol>
-    Token yalnızca bu tarayıcıda saklanır, siteye asla gömülmez. Güvenli: istediğinizde GitHub'dan silebilirsiniz.
+    Token yalnızca bu sekmenin <b>sessionStorage</b>'ında saklanır; site koduna asla gömülmez. Sekmeyi kapatınca silinir, süresi dolunca GitHub kendiliğinden iptal eder. İstediğiniz an GitHub ayarlarından silebilirsiniz.
   </div>
 
   <button class="btn gold" id="connect" style="width:100%">Bağlan</button>
   <div id="loginMsg"></div>
 </div>
 
+<!-- PANEL -->
 <div id="app" hidden>
   <header>
-    <div class="logo"><img src="logo.svg" alt="Atmaca Mobilya" style="height:38px"></div>
+    <div class="logo"><img src="logo_svg/logo.svg" alt="Atmaca Mobilya" style="height:38px"></div>
     <a class="btn sm" href="./" target="_blank" rel="noopener">Siteyi Gör ↗</a>
     <span class="who" id="who"></span>
     <button class="btn sm" id="logout">Çıkış</button>
@@ -183,7 +214,7 @@ section.tab.on{display:block;animation:fade .3s}
               <img class="prev" id="e_prev" alt="" hidden>
               <div style="flex:1">
                 <input type="file" id="e_file" accept="image/*" style="border:1px dashed var(--ln);padding:10px">
-                <div class="note" id="e_imgnote">Görsel seçilmedi — seçilirse images/ klasörüne yüklenir ve otomatik küçültülür.</div>
+                <div class="note" id="e_imgnote">Görsel seçilmedi — seçilirse images/ klasörüne 1200px WebP olarak yüklenir.</div>
                 <button class="btn sm danger" id="e_clearimg" style="margin-top:8px;display:none">Görseli kaldır</button>
               </div>
             </div>
@@ -198,9 +229,9 @@ section.tab.on{display:block;animation:fade .3s}
       <div class="plist" id="plist"></div>
     </section>
 
-    <!-- KATEGORİLER -->
+    <!-- ÜRÜN KATEGORİLERİ -->
     <section class="tab" id="t-cats">
-      <div class="tabhead"><div><h2>Kategoriler</h2><p>Yeni ekleyin, yeniden adlandırın, silin.</p></div></div>
+      <div class="tabhead"><div><h2>Kategoriler</h2><p>Ürün kategorileri: ekleyin, yeniden adlandırın, silin.</p></div></div>
       <div class="addrow">
         <input id="catNew" placeholder="Yeni kategori adı">
         <button class="btn gold" id="catAdd">Ekle</button>
@@ -211,18 +242,53 @@ section.tab.on{display:block;animation:fade .3s}
 
     <!-- GALERİ -->
     <section class="tab" id="t-gallery">
-      <div class="tabhead"><div><h2>Galeri</h2><p>Sitedeki galeri bölümüne görsel/video ekleyin.</p></div></div>
+      <div class="tabhead"><div><h2>Galeri</h2><p>Görsel yükleyin; kategori, başlık ve fiyat atayın; sıralayın.</p></div></div>
+
+      <!-- galeri kategorileri -->
+      <div class="gtools">
+        <label>Galeri kategorileri</label>
+        <div class="gchips" id="gchips"></div>
+        <div class="addrow" style="margin-top:12px;margin-bottom:0">
+          <input id="gcatNew" placeholder="Yeni kategori adı (örn. Duvar Ünitesi)">
+          <button class="btn gold" id="gcatAdd">Ekle</button>
+        </div>
+        <p>Görseli olan bir kategoriyi silerseniz uyarılır; onaylarsanız görselleri "Diğer"e taşınır.</p>
+      </div>
+
+      <!-- yükleme -->
       <div class="gtools">
         <label>Görsel / video yükle (çoklu seçilebilir)</label>
         <input type="file" id="gFiles" accept="image/*,video/*" multiple style="border:1px dashed var(--ln);padding:12px">
-        <div style="margin-top:14px">
-          <label>Kategori (tüm seçilenlere uygulanır)</label>
-          <input id="gCat" list="gCatList" placeholder="örn. Kapı, Mutfak, Parke…">
-          <datalist id="gCatList"></datalist>
+        <div class="row2" style="margin-top:14px">
+          <div class="fld" style="margin:0"><label>Kategori * (zorunlu)</label><select id="gCat"></select></div>
+          <div class="fld" style="margin:0"><label>Fiyat (isteğe bağlı)</label><input id="gPrice" inputmode="numeric" placeholder="örn. 8500 — boşsa sitede «Fiyat için sorun»"></div>
         </div>
-        <p>Görseller 1200px WebP'ye küçültülür (büyük görünümler için 1920px hero çifti üretilir). Videoda sınırlama: en fazla 20 MB. Yüklenen dosyalar <b>Kaydet ve Yayınla</b> ile siteye düşer.</p>
+        <div class="fld" style="margin-top:12px;margin-bottom:0"><label>Başlık * (zorunlu)</label><input id="gTitle" placeholder='örn. Oda Kapısı, Salon Takımı…'></div>
+        <p>Çoklu seçimde aynı kategori/başlık/fiyat hepsine uygulanır, sonra tek tek değiştirebilirsiniz. Görseller tarayıcıda 1200px WebP'ye küçültülür; büyük görünüm için 1920px hero çifti ayrıca üretilir. Video: en fazla 20 MB. Yüklenenler <b>Kaydet ve Yayınla</b> ile yayına girer.</p>
       </div>
-      <div class="ggrid" id="ggrid"></div>
+
+      <!-- toplu işlem -->
+      <div class="gtools" id="gBatch" hidden>
+        <strong id="gBatchCnt">0 görsel seçili</strong>
+        <div class="row2" style="margin-top:12px">
+          <div class="fld" style="margin:0"><label>Kategori ata</label>
+            <div style="display:flex;gap:8px"><select id="bCat"></select><button class="btn gold" id="bCatGo" style="white-space:nowrap">Ata</button></div>
+          </div>
+          <div class="fld" style="margin:0"><label>Başlık / fiyat ata</label>
+            <div style="display:flex;gap:8px"><input id="bTitle" placeholder="başlık (boşsa değişmez)"><input id="bPrice" placeholder="fiyat (boşsa değişmez)" style="max-width:130px"><button class="btn" id="bMetaGo" style="white-space:nowrap">Ata</button></div>
+          </div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn danger" id="bDel">Seçilenleri sil</button>
+          <button class="btn" id="bUnsel">Seçimi bırak</button>
+        </div>
+      </div>
+
+      <div class="glisthead">
+        <label style="margin:0;text-transform:none;letter-spacing:0;color:var(--tx);display:flex;gap:8px;align-items:center"><input type="checkbox" id="gAll"> Tümünü seç</label>
+        <span id="gCount"></span>
+      </div>
+      <div class="glist" id="glist"></div>
     </section>
 
     <!-- İLETİŞİM -->
@@ -255,8 +321,11 @@ section.tab.on{display:block;animation:fade .3s}
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const LS={tok:"am_tok",own:"am_own",rep:"am_rep"};
-let T="",OWN="",REP="",DATA=null,SHA="",DIRTY=false,QUEUE=[],EDITS={idx:-1,pendingImg:null};
+const LS={tok:"am_tok",own:"am_own",rep:"am_rep",gate:"am_gate"};
+// Panel şifresi — değiştirmek isterseniz aşağıdaki metni güncelleyin
+const SIFRE="atmaca2026";
+const DEF_GCATS=["Kapı","Mutfak","Parke","Yatak Odası","Salon","Diğer"];
+let T="",OWN="",REP="",DATA=null,SHA="",DIRTY=false,QUEUE=[],EDITS={idx:-1,pendingImg:null},GSEL=new Set();
 
 // ---------- GitHub API ----------
 async function api(method,path,payload){
@@ -268,7 +337,7 @@ async function api(method,path,payload){
   return r.json();
 }
 const b64enc=s=>{const b=new TextEncoder().encode(s);let bin="";for(let i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]);return btoa(bin)};
-const b64dec=s=>{const bin=atob(s.replace(/\n/g,""));const b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return new TextDecoder().decode(b)};
+const b64dec=s=>{const bin=atob(s.replace(/\n/g,""));const b=new Uint8Array(bin.length);for(let i=0;i<b.length;i++)b[i]=bin.charCodeAt(i);return new TextDecoder().decode(b)};
 async function getFile(path){const j=await api("GET",`/repos/${OWN}/${REP}/contents/${path}`);return{sha:j.sha,text:j.content?b64dec(j.content):""}}
 async function putFile(path,b64,msg,sha){
   const body={message:msg,content:b64};if(sha)body.sha=sha;
@@ -276,7 +345,7 @@ async function putFile(path,b64,msg,sha){
 }
 function toast(msg,err){const t=$("#toast");t.textContent=msg;t.className=err?"on err":"on";clearTimeout(t._h);t._h=setTimeout(()=>t.className="",4200)}
 
-// ---------- dosya hazırlama ----------
+// ---------- dosya hazırlama (1200px base + 1920px hero WebP) ----------
 function fileToB64(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result.split(",")[1]);fr.onerror=rej;fr.readAsDataURL(file)})}
 async function makeCanvas(file,max){
   const url=URL.createObjectURL(file);
@@ -290,22 +359,20 @@ async function makeCanvas(file,max){
   }finally{URL.revokeObjectURL(url)}
 }
 const canvasToB64=(c,q)=>{let d=c.toDataURL("image/webp",q);if(!d.startsWith("data:image/webp"))d=c.toDataURL("image/jpeg",q);return d.split(",")[1]};
-// base 1200px + hero 1920px WebP çifti üretir → [{path,b64},...]
 async function prepImagePair(file){
   const stem=file.name.replace(/\.[^.]+$/,"").replace(/[^a-zA-Z0-9._-]/g,"_")||"gorsel";
   const base=canvasToB64(await makeCanvas(file,1200),.82);
   const hero=canvasToB64(await makeCanvas(file,1920),.86);
-  const id=Date.now().toString(36);
+  const id=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,6);
   const bName=`${stem}-${id}.webp`,hName=`${stem}-${id}-hero.webp`;
   return [{path:"images/"+bName,b64:base,fileName:bName},{path:"images/"+hName,b64:hero,fileName:hName}];
 }
-async function prepareFile(file,isVideo){
-  if(isVideo){
-    if(file.size>20*1024*1024)throw new Error(file.name+": video 20 MB sınırını aşıyor");
-    return {b64:await fileToB64(file),name:file.name.replace(/\s+/g,"-")};
-  }
-  const pair=await prepImagePair(file);
-  return {b64:pair[0].b64,name:pair[0].fileName,hero:pair[1]};
+async function prepVideo(file){
+  if(file.size>20*1024*1024)throw new Error(file.name+": video 20 MB sınırını aşıyor");
+  const name=(file.name.replace(/\s+/g,"-").replace(/[^a-zA-Z0-9._-]/g,"_")||"video")+"";
+  const id=Date.now().toString(36);
+  const nm=name.includes(".")?name.replace(/(\.[^.]+)$/,"-"+id+"$1"):name+"-"+id+".mp4";
+  return {path:"images/"+nm,b64:await fileToB64(file),fileName:nm};
 }
 const uniqueName=name=>`P-${Date.now()}-${name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
 
@@ -317,7 +384,7 @@ function setDirty(v){DIRTY=v;const s=$("#stMsg");const b=$("#saveBtn");
 }
 addEventListener("beforeunload",e=>{if(DIRTY){e.preventDefault();e.returnValue=""}});
 
-// ---------- render: ürünler ----------
+// ---------- ürünler ----------
 function renderCats(){const sel=$("#e_cat");const cur=sel.value;sel.innerHTML=(DATA.categories||[]).map(c=>`<option>${esc(c)}</option>`).join("");if(cur)sel.value=cur;renderCatList()}
 function renderProds(){
   $("#plist").innerHTML=(DATA.products||[]).map((p,i)=>`
@@ -339,7 +406,7 @@ document.addEventListener("click",e=>{
   }
 });
 function openEditor(i){
-  EDITS.idx=i;EDITS.pendingImg=null;
+  EDITS.idx=i;EDITS.pendingImg=null;EDITS.clearImg=false;
   const p=i>=0?DATA.products[i]:null;
   $("#edTitle").textContent=p?"Ürünü Düzenle":"Yeni Ürün";
   $("#e_name").value=p?p.name:"";
@@ -351,7 +418,7 @@ function openEditor(i){
   $("#e_stock").value=p?(p.stock?1:0):1;
   const prev=$("#e_prev"),note=$("#e_imgnote"),clr=$("#e_clearimg");
   if(p&&p.img){prev.src="images/"+p.img;prev.hidden=false;note.textContent="Mevcut görsel: "+p.img;clr.style.display=""}
-  else{prev.hidden=true;prev.removeAttribute("src");note.textContent="Görsel seçilmedi — seçilirse images/ klasörüne yüklenir ve otomatik küçültülür.";clr.style.display="none"}
+  else{prev.hidden=true;prev.removeAttribute("src");note.textContent="Görsel seçilmedi — seçilirse images/ klasörüne 1200px WebP olarak yüklenir.";clr.style.display="none"}
   $("#e_file").value="";
   $("#editor").classList.add("on");
   $("#editor").scrollIntoView({behavior:"smooth",block:"start"});
@@ -386,7 +453,7 @@ $("#e_save").onclick=async()=>{
   toast(EDITS.pendingImg?"Görsel kuyruğa alındı — 'Kaydet ve Yayınla' ile yayına girer":"Ürün kaydedildi (yayın için kaydedin)");
 };
 
-// ---------- kategoriler ----------
+// ---------- ürün kategorileri ----------
 function renderCatList(){
   $("#clist").innerHTML=(DATA.categories||[]).map((c,i)=>{
     const n=(DATA.products||[]).filter(p=>p.cat===c).length;
@@ -419,52 +486,148 @@ document.addEventListener("click",e=>{
   DATA.categories.splice(i,1);setDirty(true);renderCats();renderProds();
 });
 
-// ---------- galeri ----------
-const GSUGG=["Kapı","Mutfak","Parke","Mobilya","Salon","Dekorasyon","Yatak Odası","Genel"];
-function renderGal(){
-  const list=DATA.gallery||[];
-  const cats=[...new Set([...GSUGG,...list.map(g=>g.c).filter(Boolean)])];
-  $("#gCatList").innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join("");
-  $("#ggrid").innerHTML=list.map((g,i)=>{
-    const f=typeof g==="string"?g:g.f,c=(typeof g==="string"?"":g.c)||"";
-    const v=/\.mp4$/i.test(f);
-    const media=v?`<video src="images/${esc(f)}" muted preload="metadata"></video>`:`<img src="images/${esc(f)}" alt="" loading="lazy">`;
-    const sel=`<select class="gcat" data-gs="${i}"><option value="">— kategori —</option>${cats.map(x=>`<option value="${esc(x)}"${x===c?" selected":""}>${esc(x)}</option>`).join("")}</select>`;
-    return `<div class="gitem">${media}${v?'<span class="vn">▶ video</span>':""}<button data-gd="${i}" title="Listeden çıkar">×</button>${sel}</div>`;
-  }).join("")||`<p style="color:var(--mu)">Galeri boş.</p>`;
+// ---------- galeri kategorileri ----------
+function gcats(){return DATA.gcategories=DATA.gcategories&&DATA.gcategories.length?DATA.gcategories:[...DEF_GCATS]}
+function renderGChips(){
+  const cats=gcats();
+  $("#gchips").innerHTML=cats.map(c=>{
+    const n=(DATA.gallery||[]).filter(g=>g.c===c).length;
+    return `<span class="gchip">${esc(c)} <i>${n} görsel</i><button data-gcd="${esc(c)}" title="Kategoriyi sil">×</button></span>`;
+  }).join("")||`<span class="note">Kategori yok — aşağıdan ekleyin.</span>`;
+  const opts=`<option value="">— kategori seçin —</option>`+cats.map(c=>`<option>${esc(c)}</option>`).join("");
+  $("#gCat").innerHTML=opts;
+  $("#bCat").innerHTML=`<option value="">— Kategorisiz —</option>`+cats.map(c=>`<option>${esc(c)}</option>`).join("");
 }
-document.addEventListener("change",e=>{
-  const gs=e.target.dataset&&e.target.dataset.gs;
-  if(gs!==undefined&&DATA.gallery[+gs]){DATA.gallery[+gs].c=e.target.value;setDirty(true)}
-});
+$("#gcatAdd").onclick=()=>{
+  const v=$("#gcatNew").value.trim();if(!v)return;
+  const cats=gcats();
+  if(cats.some(c=>c.toLowerCase()===v.toLowerCase()))return toast("Bu kategori zaten var",true);
+  cats.push(v);$("#gcatNew").value="";setDirty(true);renderGChips();renderGList();toast("Kategori eklendi");
+};
 document.addEventListener("click",e=>{
-  const gd=e.target.closest("[data-gd]");if(!gd)return;
-  const i=+gd.dataset.gd;
-  if(confirm("Bu öğe galeri listesinden çıkarılsın mı? (Dosya depoda kalır, sadece sitede görünmez)")){
-    DATA.gallery.splice(i,1);setDirty(true);renderGal();
+  const b=e.target.closest("[data-gcd]");if(!b)return;
+  const cat=b.dataset.gcd,cats=gcats();
+  const items=(DATA.gallery||[]).filter(g=>g.c===cat);
+  if(items.length){
+    if(!cats.includes("Diğer")){cats.push("Diğer")}
+    if(!confirm(`"${cat}" kategorisinde ${items.length} görsel var.\n\nTamam: görseller "Diğer"e taşınır ve kategori silinir.\nİptal: vazgeç.`))return;
+    items.forEach(g=>g.c="Diğer");
+    toast(`${items.length} görsel "Diğer"e taşındı`);
+  }else{
+    if(!confirm(`"${cat}" kategorisi silinsin mi?`))return;
+  }
+  DATA.gcategories=cats.filter(c=>c!==cat);
+  setDirty(true);renderGChips();renderGList();
+});
+
+// ---------- galeri listesi ----------
+function normItem(g,i){
+  if(typeof g==="string")return{f:g,c:"",t:"",p:"",o:i};
+  return{f:g.f,c:g.c||"",t:g.t||"",p:g.p??"",o:g.o??i};
+}
+function renderGList(){
+  const list=DATA.gallery||[];
+  const cats=gcats();
+  $("#gCount").textContent=`${list.length} öğe · ${list.filter(g=>!g.c).length} kategorisiz`;
+  $("#glist").innerHTML=list.map((g,i)=>{
+    const v=/\.mp4$/i.test(g.f);
+    const thumb=v?`<video src="images/${esc(g.f)}" muted preload="metadata"></video><span class="vpi">▶</span>`:`<img src="images/${esc(g.f)}" alt="" loading="lazy">`;
+    const sel=`<select class="gsel" data-i="${i}"><option value="">Kategorisiz</option>${cats.map(c=>`<option${c===g.c?" selected":""}>${esc(c)}</option>`).join("")}${g.c&&!cats.includes(g.c)?`<option selected>${esc(g.c)}</option>`:""}</select>`;
+    return `<div class="grow${g.c?"":" uncat"}${GSEL.has(i)?" sel":""}" data-row="${i}">
+      <input type="checkbox" class="gck" data-i="${i}"${GSEL.has(i)?" checked":""}>
+      <div class="gth">${thumb}</div>
+      <div class="gmeta">
+        ${sel}
+        <input class="gti" data-i="${i}" value="${esc(g.t)}" placeholder="Başlık (örn. Oda Kapısı)">
+        <input class="gpr" data-i="${i}" value="${esc(g.p)}" inputmode="numeric" placeholder="Fiyat ₺">
+      </div>
+      <div class="gops">
+        <span class="badge off gunc">Kategorisiz</span>
+        <button data-gup="${i}" title="Yukarı">↑</button>
+        <button data-gdn="${i}" title="Aşağı">↓</button>
+        <button class="gd" data-gdel="${i}" title="Sil">×</button>
+      </div>
+    </div>`;
+  }).join("")||`<p style="color:var(--mu)">Galeri boş — yukarıdan görsel yükleyin.</p>`;
+  const bc=$("#gBatch");bc.hidden=!GSEL.size;
+  $("#gBatchCnt").textContent=`${GSEL.size} görsel seçili`;
+}
+function renumber(){(DATA.gallery||[]).forEach((g,i)=>g.o=i)}
+// seçim
+document.addEventListener("change",e=>{
+  const ck=e.target.closest&&e.target.closest(".gck");
+  if(ck){const i=+ck.dataset.i;ck.checked?GSEL.add(i):GSEL.delete(i);renderGList();return}
+  if(e.target.id==="gAll"){
+    GSEL=e.target.checked?new Set((DATA.gallery||[]).map((_,i)=>i)):new Set();
+    renderGList();return;
+  }
+  const gs=e.target.closest&&e.target.closest(".gsel");
+  if(gs){const i=+gs.dataset.i;if(DATA.gallery[i]){DATA.gallery[i].c=gs.value;setDirty(true);renderGChips();renderGList()}return}
+});
+// alan düzenlemeleri (yeniden çizim yok — odak kaybolmasın)
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.classList&&t.classList.contains("gti")){const i=+t.dataset.i;if(DATA.gallery[i]){DATA.gallery[i].t=t.value;setDirty(true);$("#gCount").textContent=`${DATA.gallery.length} öğe · ${DATA.gallery.filter(g=>!g.c).length} kategorisiz`}}
+  if(t.classList&&t.classList.contains("gpr")){const i=+t.dataset.i;if(DATA.gallery[i]){DATA.gallery[i].p=t.value;setDirty(true)}}
+});
+// sıra + sil
+document.addEventListener("click",e=>{
+  const up=e.target.closest("[data-gup]"),dn=e.target.closest("[data-gdn]"),del=e.target.closest("[data-gdel]");
+  const move=(i,j)=>{const L=DATA.gallery;[L[i],L[j]]=[L[j],L[i]];GSEL=new Set();renumber();setDirty(true);renderGList()};
+  if(up){const i=+up.dataset.gup;if(i>0)move(i,i-1)}
+  if(dn){const i=+dn.dataset.gdn;if(i<DATA.gallery.length-1)move(i,i+1)}
+  if(del){
+    const i=+del.dataset.gdel;
+    if(confirm("Bu öğe galeri listesinden çıkarılsın mı? (Dosya depoda kalır, sadece sitede görünmez)")){
+      DATA.gallery.splice(i,1);GSEL=new Set();renumber();setDirty(true);renderGList();
+    }
   }
 });
+// toplu işlemler
+$("#bCatGo").onclick=()=>{
+  const v=$("#bCat").value;
+  if(!GSEL.size)return toast("Önce görsel seçin",true);
+  GSEL.forEach(i=>{if(DATA.gallery[i])DATA.gallery[i].c=v});
+  setDirty(true);renderGChips();renderGList();
+  toast(`${GSEL.size} görsele "${v||"Kategorisiz"}" atandı`);
+};
+$("#bMetaGo").onclick=()=>{
+  const t=$("#bTitle").value.trim(),p=$("#bPrice").value.trim();
+  if(!GSEL.size)return toast("Önce görsel seçin",true);
+  if(!t&&!p)return toast("Başlık veya fiyat girin",true);
+  GSEL.forEach(i=>{const g=DATA.gallery[i];if(!g)return;if(t)g.t=t;if(p)g.p=p});
+  setDirty(true);renderGList();toast(`${GSEL.size} güncellendi`);
+};
+$("#bDel").onclick=()=>{
+  if(!GSEL.size)return toast("Önce görsel seçin",true);
+  if(!confirm(`${GSEL.size} öğe galeri listesinden çıkarılsın mı? (Dosyalar depoda kalır)`))return;
+  const L=DATA.gallery.filter((_,i)=>!GSEL.has(i));
+  DATA.gallery=L;GSEL=new Set();renumber();setDirty(true);renderGList();
+};
+$("#bUnsel").onclick=()=>{GSEL=new Set();$("#gAll").checked=false;renderGList()};
+// yükleme (kategori + başlık zorunlu)
 $("#gFiles").onchange=async e=>{
   const files=[...e.target.files];if(!files.length)return;
-  const cat=($("#gCat")&&$("#gCat").value.trim())||"";
+  const cat=$("#gCat").value,title=$("#gTitle").value.trim(),price=$("#gPrice").value.trim();
+  if(!cat){e.target.value="";return toast("Kategori seçimi zorunlu",true)}
+  if(!title){e.target.value="";return toast('Başlık zorunlu (örn. "Oda Kapısı")',true)}
   let ok=0;
   for(const f of files){
     try{
-      const isV=/^video\//.test(f.type);
-      if(isV){
-        const{b64,name}=await prepareFile(f,isV);
-        const nm=uniqueName(name);
-        QUEUE.push({path:"images/"+nm,b64,fileName:nm});
-        DATA.gallery.push({f:nm,c:cat});ok++;
+      if(/^video\//.test(f.type)){
+        const q=await prepVideo(f);
+        QUEUE.push(q);
+        DATA.gallery.push({f:q.fileName,c:cat,t:title,p:price,o:DATA.gallery.length});ok++;
       }else{
         const pair=await prepImagePair(f);
-        pair.forEach(p=>QUEUE.push(p));
-        DATA.gallery.push({f:pair[0].fileName,c:cat});ok++;
+        pair.forEach(q=>QUEUE.push(q));
+        DATA.gallery.push({f:pair[0].fileName,c:cat,t:title,p:price,o:DATA.gallery.length});ok++;
       }
     }catch(err){toast(err.message,true)}
   }
   e.target.value="";
-  if(ok){setDirty(true);renderGal();toast(`${ok} dosya kuyruğa alındı${cat?` (${cat})`:""} — "Kaydet ve Yayınla" ile yayına girer`)}
+  $("#gTitle").value="";$("#gPrice").value="";
+  if(ok){renumber();setDirty(true);renderGChips();renderGList();toast(`${ok} dosya kuyruğa alındı (${cat} · ${title}) — "Kaydet ve Yayınla" ile yayına girer`)}
 };
 
 // ---------- iletişim ----------
@@ -482,11 +645,9 @@ $("#saveBtn").onclick=async()=>{
   const btn=$("#saveBtn");btn.disabled=true;btn.textContent="Yayınlanıyor…";
   const st=$("#stMsg");st.textContent="GitHub'a gönderiliyor…";st.className="st dirty";
   try{
-    // 1) kuyruktaki dosyalar
     for(const q of QUEUE){
       await putFile(q.path,q.b64,`panel: ${q.fileName||q.path.split("/").pop()} yüklendi`);
     }
-    // 2) data.json
     DATA.updated=new Date().toISOString().slice(0,10);
     const text=JSON.stringify(DATA,null,2);
     let res;
@@ -516,14 +677,18 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
   b.classList.add("on");$("#t-"+b.dataset.t).classList.add("on");
 });
 
-// ---------- bağlantı ----------
+// ---------- veri ----------
 async function loadData(rerender){
   const f=await getFile("data.json");
   SHA=f.sha;DATA=JSON.parse(f.text);
   DATA.products=DATA.products||[];DATA.categories=DATA.categories||[];DATA.contact=DATA.contact||{};
-  DATA.gallery=(DATA.gallery||[]).map(g=>typeof g==="string"?{f:g,c:""}:g);
-  DIRTY=false;QUEUE=[];
-  renderCats();renderProds();renderGal();renderContact();setDirty(false);
+  DATA.gcategories=DATA.gcategories&&DATA.gcategories.length?DATA.gcategories:[...DEF_GCATS];
+  DATA.gallery=(DATA.gallery||[]).map(normItem);
+  // görsellerde kullanılıp listede olmayan kategorileri tamamla
+  DATA.gallery.forEach(g=>{if(g.c&&!DATA.gcategories.includes(g.c))DATA.gcategories.push(g.c)});
+  renumber();
+  DIRTY=false;QUEUE=[];GSEL=new Set();
+  renderCats();renderProds();renderGChips();renderGList();renderContact();setDirty(false);
   if(rerender)toast("Veri yeniden yüklendi");
 }
 async function connect(){
@@ -533,7 +698,7 @@ async function connect(){
   try{
     const u=await api("GET","/user");
     await loadData(false);
-    localStorage.setItem(LS.tok,T);localStorage.setItem(LS.own,OWN);localStorage.setItem(LS.rep,REP);
+    sessionStorage.setItem(LS.tok,T);sessionStorage.setItem(LS.own,OWN);sessionStorage.setItem(LS.rep,REP);
     msg.className="ok";msg.textContent="✓ "+u.login+" olarak bağlandınız";
     $("#who").textContent=u.login+" · "+OWN+"/"+REP;
     $("#login").hidden=true;$("#app").hidden=false;
@@ -548,13 +713,22 @@ async function connect(){
 }
 $("#connect").onclick=connect;
 $("#tok").addEventListener("keydown",e=>{if(e.key==="Enter")connect()});
-$("#logout").onclick=()=>{localStorage.removeItem(LS.tok);location.reload()};
+$("#logout").onclick=()=>{sessionStorage.removeItem(LS.tok);sessionStorage.removeItem(LS.gate);location.reload()};
 
-// oturum açıksa direkt dene
-(async()=>{
-  const t=localStorage.getItem(LS.tok);
-  if(t){$("#tok").value=t;$("#own").value=localStorage.getItem(LS.own)||"qkn00";$("#rep").value=localStorage.getItem(LS.rep)||"atmaca-mobilya";connect()}
-})();
+// ---------- şifre kapısı ----------
+function afterGate(){
+  $("#gate").hidden=true;
+  const t=sessionStorage.getItem(LS.tok);
+  if(t){$("#tok").value=t;$("#own").value=sessionStorage.getItem(LS.own)||"qkn00";$("#rep").value=sessionStorage.getItem(LS.rep)||"atmaca-mobilya";connect()}
+  else $("#login").hidden=false;
+}
+$("#pwGo").onclick=()=>{
+  if($("#pw").value===SIFRE){sessionStorage.setItem(LS.gate,"1");$("#gateMsg").textContent="";afterGate()}
+  else{$("#gateMsg").className="err";$("#gateMsg").textContent="Şifre hatalı."}
+};
+$("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("#pwGo").click()});
+if(sessionStorage.getItem(LS.gate)==="1")afterGate();
+else $("#gate").hidden=false;
 </script>
 </body>
 </html>

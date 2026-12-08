@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atmaca Mobilya | Premium Mobilya & Ev Dekorasyonu</title>
 <meta name="description" content="Atmaca Mobilya: kapı, parke, salon, yatak odası ve ev dekorasyonu. Özenli işçilik, özel ölçü, kapıya teslim.">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="logo_svg/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -65,7 +65,7 @@ header a:hover{color:var(--g2)}
 .card{opacity:0;transform:translateY(26px);transition:.8s}
 .card.in{opacity:1;transform:none}
 .card .ph{aspect-ratio:4/3;position:relative;border:1px solid var(--ln);overflow:hidden}
-.card .ph img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.92) saturate(.95)}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .card .ph b{position:absolute;inset:0;display:grid;place-items:center;font:italic 400 64px 'Bodoni Moda',serif;color:#ffffff22}
 .card .tag{position:absolute;left:12px;top:12px;background:#000a;border:1px solid var(--ln);font-size:11px;padding:3px 10px;letter-spacing:.06em;z-index:2}
 .card h3{font-size:22px;margin:14px 0 6px}
@@ -90,19 +90,13 @@ header a:hover{color:var(--g2)}
 .gi.wide{grid-column:span 2}
 .gi img,.gi video{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.92) saturate(.95);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .7s}
 .gi:hover img,.gi:hover video{transform:scale(1.07);filter:none}
-.gi .num{position:absolute;top:4px;right:16px;font:italic 400 clamp(40px,4.5vw,64px)/1 'Bodoni Moda',serif;color:transparent;-webkit-text-stroke:1px #ffffff3d;pointer-events:none;transition:.5s;z-index:2}
-.gi:hover .num{-webkit-text-stroke-color:#f1d98acc}
 .gi:after{content:"";position:absolute;inset:9px;border:1px solid transparent;transition:.55s;pointer-events:none;z-index:3}
 .gi:hover:after{border-color:#c9a24a99;box-shadow:inset 0 0 26px #c9a24a22}
-.gi .cap{position:absolute;left:0;right:0;bottom:0;padding:46px 16px 14px;background:linear-gradient(transparent,#000000ea);display:flex;justify-content:space-between;align-items:flex-end;opacity:0;transform:translateY(14px);transition:.5s;pointer-events:none;z-index:2}
-.gi:hover .cap{opacity:1;transform:none}
-.gi .cap em{font:italic 400 clamp(17px,1.5vw,23px)/1.25 'Bodoni Moda',serif;color:var(--tx)}
-.gi .cap i{color:var(--g2);font-style:normal;font-size:17px}
 .gi .pl{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:1}
 .gi .pl b{width:58px;height:58px;border-radius:50%;border:1px solid #f1d98a99;background:#000a;display:grid;place-items:center;color:var(--g2);font-size:15px;font-weight:400;backdrop-filter:blur(6px);transition:.4s;box-shadow:0 8px 30px #000a}
 .gi:hover .pl b{transform:scale(1.12);border-color:var(--g2);box-shadow:0 0 30px #c9a24a55}
 @media(max-width:1000px){.gal{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:640px){.gal{grid-template-columns:repeat(2,1fr);gap:9px;padding:0 9px;grid-auto-rows:clamp(130px,30vw,190px)}.gi.big{grid-column:span 2}.gi .cap{opacity:1;transform:none;padding-top:28px}.gi .cap em{font-size:15px}}
+@media(max-width:640px){.gal{grid-template-columns:repeat(2,1fr);gap:9px;padding:0 9px;grid-auto-rows:clamp(130px,30vw,190px)}.gi.big{grid-column:span 2}}
 /* store */
 .store{display:grid;grid-template-columns:1fr 1fr;gap:60px}
 .store h2{font-size:clamp(34px,5vw,60px);margin-bottom:24px}
@@ -114,7 +108,7 @@ input:focus,textarea:focus{outline:0;border-color:var(--g1)}
 @media(max-width:820px){.store{grid-template-columns:1fr}}
 /* footer */
 footer{padding:90px 0 40px;text-align:center;border-top:1px solid var(--ln);position:relative;overflow:hidden}
-footer .big{font:400 clamp(40px,10vw,130px)/1 'Bodoni Moda',serif;letter-spacing:.08em}
+footer .flogo img{height:100px;display:block;margin:0 auto 8px}
 footer .star{color:var(--g1);font-size:40px}
 footer p{color:var(--mu);margin:16px 0 40px}
 footer .links{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--mu)}
@@ -122,32 +116,42 @@ footer .links a:hover{color:var(--g2)}
 footer small{display:block;margin-top:40px;color:#6b665e}
 .rv{opacity:0;transform:translateY(30px);transition:1s}
 .rv.in{opacity:1;transform:none}
+/* floating aksiyonlar: WhatsApp + Konum */
+.fabs{position:fixed;right:16px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:10px}
+.fab{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 30px #000b;transition:.3s;border:1px solid #ffffff2e;background:#111d}
+.fab:hover{transform:translateY(-3px) scale(1.05)}
+.fab svg{width:26px;height:26px;display:block}
+.fab.wa{background:#0e7a43;border-color:#2fd08a66}
+.fab.wa:hover{background:#0a8f50}
+.fab.lo{background:#16120a;border-color:#c9a24a88}
+.fab.lo:hover{background:#241c0e}
+@media(max-width:640px){.fab{width:48px;height:48px}.fab svg{width:24px;height:24px}}
 </style>
 </head>
 <body>
 <div id="glow"></div>
 
-<div id="intro"><div class="beam"></div><img class="lg" src="logo.svg" alt="Atmaca Mobilya"><hr><i>Premium mobilya &amp; ev dekorasyonu</i></div>
+<div id="intro"><div class="beam"></div><img class="lg" src="logo_svg/logo.svg" alt="Atmaca Mobilya"><hr><i>Premium mobilya &amp; ev dekorasyonu</i></div>
 
 <header>
-  <nav><a href="#urunler">Ürünler</a><a href="galeri.html">Galeri</a><a href="#magaza">Mağaza</a></nav>
-  <a class="logo" href="index.html"><img src="logo.svg" alt="Atmaca Mobilya"></a>
-  <nav><a href="#neden">Hakkımızda</a><a href="#magaza">Proje &amp; Toplu Sipariş</a><a class="cta" href="#magaza">İletişim</a></nav>
+  <nav><a href="#urunler">Ürünler</a><a href="galeri.html">Galeri</a><a href="https://www.google.com/maps/search/Atmaca+Mobilya" target="_blank" rel="noopener">Mağaza</a></nav>
+  <a class="logo" href="index.html"><img src="logo_svg/logo.svg" alt="Atmaca Mobilya"></a>
+  <nav><a href="#neden">Hakkımızda</a><a href="https://wa.me/905466471492?text=Merhaba%2C%20proje%20ve%20toplu%20sipari%C5%9F%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Proje &amp; Toplu Sipariş</a><a class="cta" href="https://wa.me/905466471492" target="_blank" rel="noopener">İletişim</a></nav>
 </header>
 
 <main>
 <div class="hero">
   <div class="wrap">
-    <span class="eyebrow" style="position:relative">Atmaca Mobilya</span>
+    <img src="logo_svg/logo.svg" alt="Atmaca Mobilya" style="height:56px;display:block;margin-bottom:26px;position:relative;filter:drop-shadow(0 0 24px #c9a24a44)">
     <h1>Evinize değer katan <span class="gt">mobilyalar.</span></h1>
     <p>Salondan yatak odasına, özenli işçilik ve zamansız tasarımla hazırlanan mobilyalar. Özel ölçü ve renk seçenekleriyle.</p>
-    <div class="acts"><a class="btn gold" href="#urunler">Ürünleri Keşfet</a><a class="btn" href="#" data-wa="Merhaba, mobilyalarınız hakkında bilgi almak istiyorum.">WhatsApp'tan Yazın</a></div>
+    <div class="acts"><a class="btn gold" href="#urunler">Ürünleri Keşfet</a><a class="btn" href="https://wa.me/905466471492?text=Merhaba%2C%20mobilyalar%C4%B1n%C4%B1z%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan Yazın</a></div>
   </div>
 </div>
 
 <section id="neden" style="padding-top:20px"><div class="wrap">
   <div class="why rv"><div><span class="eyebrow">Neden Atmaca Mobilya</span><h2>Özenle seçilmiş, uzun ömürlü mobilya.</h2></div>
-  <div><p style="color:var(--mu);margin-bottom:22px">Her ürün sağlam gövde, kaliteli kumaş ve temiz işçilikle üretilir. Evinizin ölçüsüne ve zevkinize göre şekillenir.</p><a class="btn" href="#magaza">Bize Ulaşın</a></div></div>
+  <div><p style="color:var(--mu);margin-bottom:22px">Her ürün sağlam gövde, kaliteli kumaş ve temiz işçilikle üretilir. Evinizin ölçüsüne ve zevkinize göre şekillenir.</p><a class="btn" href="https://wa.me/905466471492?text=Merhaba%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Bize Ulaşın</a></div></div>
   <div class="three rv"><div><h3>Kaliteli işçilik</h3><p>Dayanıklı malzeme, detaylara dikkat eden üretim.</p></div><div><h3>Özel ölçü &amp; renk</h3><p>Ölçünüze ve mekânınıza uygun seçenekler.</p></div><div><h3>Teslim &amp; montaj</h3><p>Kapıya teslim, kurulum dahil hizmet.</p></div></div>
 </div></section>
 
@@ -169,28 +173,24 @@ footer small{display:block;margin-top:40px;color:#6b665e}
   <div class="more" style="margin-top:44px"><a class="btn gold" href="galeri.html">Tüm galeriyi gör →</a></div>
 </section>
 
-<section id="magaza"><div class="wrap store">
-  <div class="rv"><span class="eyebrow">Mağazamız</span><h2>Bizi ziyaret edin.</h2>
-    <dl>
-      <dt>Adres</dt><dd id="c-addr">—</dd>
-      <dt>Saatler</dt><dd id="c-hours">—</dd>
-      <dt>Telefon</dt><dd id="c-phone">—</dd>
-      <dt>Instagram</dt><dd><a id="c-ig" href="#" target="_blank" rel="noopener">—</a></dd>
-    </dl>
-    <a class="btn gold" id="c-maps" href="https://www.google.com/maps/search/Atmaca+Mobilya" target="_blank" rel="noopener">Yol Tarifi Al</a>
-  </div>
-  <div class="rv"><span class="eyebrow">İletişim</span>
-    <form action="https://formspree.io/f/FORM_KODUNUZ" method="POST"><input name="ad" placeholder="Adınız" required><input name="telefon" placeholder="Telefon" required><textarea name="mesaj" rows="4" placeholder="Mesajınız"></textarea><button class="btn gold">Gönder</button></form>
-  </div>
-</div></section>
 </main>
 
 <footer><div class="wrap">
-  <div class="star">✦</div><div class="big gt">ATMACA MOBİLYA</div>
+  <div class="star">✦</div><div class="flogo"><img src="logo_svg/logo.svg" alt="Atmaca Mobilya"></div>
   <p>Premium mobilya &amp; ev dekorasyonu</p>
-  <div class="links"><a href="#urunler">Ürünler</a><a href="galeri.html">Galeri</a><a href="#neden">Hakkımızda</a><a href="#magaza">İletişim</a><a href="https://www.instagram.com/atmacamobilya_" target="_blank" rel="noopener">Instagram</a></div>
+  <div class="links"><a href="#urunler">Ürünler</a><a href="galeri.html">Galeri</a><a href="#neden">Hakkımızda</a><a href="https://wa.me/905466471492" target="_blank" rel="noopener">İletişim</a><a href="https://www.instagram.com/atmacamobilya_" target="_blank" rel="noopener">Instagram</a></div>
   <small>© 2026 Atmaca Mobilya. Tüm hakları saklıdır.</small>
 </div></footer>
+
+<!-- WhatsApp + Konum -->
+<div class="fabs">
+  <a class="fab lo" id="fabLoc" href="https://www.google.com/maps/search/Atmaca+Mobilya" target="_blank" rel="noopener" aria-label="Konum">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#f1d98a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+  </a>
+  <a class="fab wa" id="fabWa" href="https://wa.me/905466471492" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5-.17 0-.37-.03-.57-.03-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.86 9.86 0 0 0 4.75 1.21h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.17 8.17 0 0 1-1.25-4.35c0-4.53 3.69-8.21 8.23-8.21 4.53 0 8.21 3.68 8.21 8.21s-3.68 8.22-8.22 8.22z"/></svg>
+  </a>
+</div>
 
 <script>
 // Varsayılan veri — data.json yüklenemezse devreye girer. Asıl kaynak: data.json (yönetici panelinden güncellenir)
@@ -226,7 +226,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=n=>Number(n||0).toLocaleString("tr-TR")+" ₺";
 const wa=t=>`https://wa.me/${(D.contact.whatsapp||"").replace(/\D/g,"")}?text=${encodeURIComponent(t)}`;
-const normGal=g=>(g||[]).map(x=>Array.isArray(x)?{f:x[0],c:x[1]||""}:(typeof x==="string"?{f:x,c:""}:x));
+const normGal=g=>(g||[]).map(x=>Array.isArray(x)?{f:x[0],c:x[1]||"",t:"",p:"",o:0}:(typeof x==="string"?{f:x,c:"",t:"",p:"",o:0}:{f:x.f,c:x.c||"",t:x.t||"",p:x.p??"",o:x.o??0}));
 const heroOf=f=>/\.mp4$/i.test(f)?f:f.replace(/(\.[a-z0-9]+)$/i,"-hero$1");
 const PAL=[38,30,45,24];
 const bg=i=>`linear-gradient(135deg,hsl(${PAL[i%4]} 38% 13%),hsl(${PAL[i%4]} 52% 26%) 55%,hsl(${PAL[i%4]} 34% 9%))`;
@@ -255,24 +255,11 @@ function buildPreview(){
     const span=k%7===0?"big":k%7===3?"tall":k%7===5?"wide":"";
     const src=isV?g.f:(span==="big"?heroOf(g.f):g.f);
     const a=document.createElement("a");a.className="gi "+span;a.href="galeri.html";
-    const num=String(k+1).padStart(2,"0");
     a.innerHTML=isV
       ?`<video src="images/${esc(src)}" preload="metadata" muted playsinline></video><div class="pl"><b>▶</b></div>`
-      :`<img src="images/${esc(src)}" alt="Atmaca Mobilya galeri ${num}" loading="lazy">`;
-    a.insertAdjacentHTML("beforeend",`<span class="num">${num}</span><span class="cap"><em>Atmaca Mobilya</em><i>↗</i></span>`);
+      :`<img src="images/${esc(src)}" alt="Atmaca Mobilya galeri" loading="lazy">`;
     gal.append(a);
   });
-}
-// contact
-function fillContact(){
-  const c=D.contact;
-  $("#c-addr").textContent=c.address||"—";
-  $("#c-hours").textContent=c.hours||"—";
-  $("#c-phone").innerHTML=`${c.phone_name?esc(c.phone_name)+" · ":""}<a href="tel:${esc((c.phone_tel||"").replace(/\s/g,""))}" style="color:var(--tx)">${esc(c.phone_display||"")}</a>`;
-  const ig=$("#c-ig");
-  ig.href=c.instagram||"#";
-  ig.textContent="@"+((c.instagram||"").replace(/\/$/,"").split("/").pop()||"—");
-  $("#c-maps").href="https://www.google.com/maps/search/"+encodeURIComponent(c.maps_query||"Atmaca Mobilya");
 }
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
@@ -284,7 +271,11 @@ async function boot(){
     if(r.ok){const j=await r.json();D=Object.assign({},DEF,j,{contact:Object.assign({},DEF.contact,j.contact||{})});}
   }catch(e){console.warn("data.json yok, varsayılan veriyle devam",e)}
   D.gallery=normGal(D.gallery);
-  fillContact();
+  // WhatsApp & konum ikonları
+  const dest=(D.contact&&D.contact.address)||"Atmaca Mobilya, Cumayeri, Düzce";
+  $("#fabLoc").href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(dest);
+  const wnum=(D.contact&&D.contact.whatsapp||"905466471492").replace(/\D/g,"");
+  $("#fabWa").href="https://wa.me/"+wnum+"?text="+encodeURIComponent("Merhaba, ürünleriniz hakkında bilgi almak istiyorum.");
   document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa(a.dataset.wa));
   draw(true);
   buildPreview();
