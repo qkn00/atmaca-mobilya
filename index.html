@@ -6,6 +6,10 @@
 <title>Atmaca Mobilya | Premium Mobilya & Ev Dekorasyonu</title>
 <meta name="description" content="Atmaca Mobilya: kapı, parke, salon, yatak odası ve ev dekorasyonu. Özenli işçilik, özel ölçü, kapıya teslim.">
 <link rel="icon" href="logo_svg/logo.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="logo_svg/atmaca-logo-kussuz.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="logo_svg/atmaca-kus-kanat-yukari.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="logo_svg/atmaca-kus.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="logo_svg/atmaca-kus-kanat-asagi.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -30,7 +34,12 @@ section{padding:110px 0}
 #intro.off{opacity:0;visibility:hidden}
 #intro .beam{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,#f1d98a66 48%,#fff8 50%,#c9a24a66 52%,transparent 60%);animation:beam 3s ease-in-out infinite alternate;filter:blur(8px)}
 @keyframes beam{from{transform:translateX(-25%)}to{transform:translateX(25%)}}
-#intro .lg{width:min(360px,78vw);position:relative;filter:drop-shadow(0 0 40px #c9a24a66)}
+#intro .lg{width:min(360px,78vw);aspect-ratio:2/1;position:relative;filter:drop-shadow(0 0 40px #c9a24a66)}
+#intro .lg img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#intro .lg-b{opacity:0;animation:lgFade 1.3s ease .3s forwards}
+#intro .lg-e{transform:translateY(-115vh);animation:lgDive 2.3s cubic-bezier(.3,.65,.25,1) .15s forwards}
+@keyframes lgFade{to{opacity:1}}
+@keyframes lgDive{from{transform:translateY(-115vh)}to{transform:translateY(0)}}
 #intro i{position:relative;color:var(--tx);font-family:'Bodoni Moda',serif;opacity:.85;margin-top:26px}
 #intro hr{width:min(260px,60vw);border:0;border-top:1px solid var(--g1);position:relative;margin:20px 0 0}
 /* nav */
@@ -131,7 +140,13 @@ footer small{display:block;margin-top:40px;color:#6b665e}
 <body>
 <div id="glow"></div>
 
-<div id="intro"><div class="beam"></div><img class="lg" src="logo_svg/logo.svg" alt="Atmaca Mobilya"><hr><i>Premium mobilya &amp; ev dekorasyonu</i></div>
+<div id="intro"><div class="beam"></div>
+  <div class="lg">
+    <img class="lg-b" src="logo_svg/atmaca-logo-kussuz.svg" alt="Atmaca Mobilya">
+    <img class="lg-e" id="introEagle" src="logo_svg/atmaca-kus-kanat-yukari.svg" alt="">
+  </div>
+  <hr><i>Premium mobilya &amp; ev dekorasyonu</i>
+</div>
 
 <header>
   <nav><a href="#urunler">Ürünler</a><a href="galeri.html">Galeri</a><a href="https://www.google.com/maps/search/Atmaca+Mobilya" target="_blank" rel="noopener">Mağaza</a></nav>
@@ -230,9 +245,16 @@ const normGal=g=>(g||[]).map(x=>Array.isArray(x)?{f:x[0],c:x[1]||"",t:"",p:"",o:
 const heroOf=f=>/\.mp4$/i.test(f)?f:f.replace(/(\.[a-z0-9]+)$/i,"-hero$1");
 const PAL=[38,30,45,24];
 const bg=i=>`linear-gradient(135deg,hsl(${PAL[i%4]} 38% 13%),hsl(${PAL[i%4]} 52% 26%) 55%,hsl(${PAL[i%4]} 34% 9%))`;
-// intro
+// intro — kartal tepeden süzülür, kanatlar sırayla: yukarı → orta → aşağı → orta, inişte atmaca-kus.svg'de durur
 const intro=$("#intro"),hide=()=>intro.classList.add("off");
-setTimeout(hide,2800);intro.onclick=hide;
+setTimeout(hide,3600);intro.onclick=hide;
+const eagle=$("#introEagle");
+if(eagle){
+  window.__introT0=performance.now(); // test işareti
+  // ilk kare (yukarı) HTML'de zaten yüklü; sıradakiler eşit aralıkla
+  [["logo_svg/atmaca-kus.svg",600],["logo_svg/atmaca-kus-kanat-asagi.svg",1200],["logo_svg/atmaca-kus.svg",1800]]
+    .forEach(([s,t])=>setTimeout(()=>{eagle.src=s},t));
+}
 // glow
 addEventListener("pointermove",e=>{const g=$("#glow");g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
 // cards
