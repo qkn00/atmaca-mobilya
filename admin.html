@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atmaca Mobilya · Yönetim Paneli</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--tx:#f2ece0;--mu:#9a948a;--g1:#c9a24a;--g2:#f1d98a;--ln:#ffffff1a;--gold:linear-gradient(135deg,var(--g1),var(--g2) 50%,var(--g1));--ok:#7dcea0;--bad:#e08a7a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:300 15px/1.6 Jost,sans-serif;min-height:100vh;padding-bottom:90px}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Bodoni Moda',serif;font-weight:400;line-height:1.15}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{background:#0a0a0a;border:1px solid var(--ln);color:var(--tx);padding:12px 14px;font:inherit;width:100%;border-radius:0}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--g1)}
+input[type=checkbox]{width:auto;accent-color:var(--g1)}
+label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
+.btn{display:inline-block;padding:12px 26px;font-size:14px;letter-spacing:.05em;border:1px solid #fff8;background:none;color:var(--tx);transition:.3s}
+.btn:hover{background:#fff1}
+.btn.gold{background:var(--gold);color:#111;border-color:transparent;font-weight:500}
+.btn.gold:hover{filter:brightness(1.1)}
+.btn.gold:disabled{opacity:.5;cursor:wait}
+.btn.sm{padding:7px 14px;font-size:12px}
+.btn.danger{border-color:#e08a7a66;color:var(--bad)}
+.btn.danger:hover{background:#e08a7a1a}
+/* login */
+#login{max-width:520px;margin:0 auto;padding:70px 22px}
+#login .logo{text-align:center;font-family:'Bodoni Moda',serif;letter-spacing:.18em;font-size:20px;margin-bottom:6px}
+#login .logo small{display:block;color:var(--g1);font-size:12px;margin-bottom:4px}
+#login h1{text-align:center;font-size:30px;margin:26px 0 8px}
+#login .sub{text-align:center;color:var(--mu);font-size:14px;margin-bottom:30px}
+.fld{margin-bottom:16px}
+.hint{font-size:13px;color:var(--mu);line-height:1.7;background:#0a0a0a;border:1px solid var(--ln);padding:16px;margin:18px 0}
+.hint a{color:var(--g1);border-bottom:1px solid #c9a24a55}
+.hint ol{padding-left:20px;margin-top:8px}
+.hint li{margin:6px 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#loginMsg{font-size:14px;min-height:22px;margin-top:12px}
+#loginMsg.err{color:var(--bad)}
+#loginMsg.ok{color:var(--ok)}
+/* panel */
+header{position:sticky;top:0;z-index:30;background:#050505ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--ln);padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header .logo{font-family:'Bodoni Moda',serif;letter-spacing:.14em;font-size:15px}
+header .logo small{color:var(--g1);margin-right:6px}
+header .who{color:var(--mu);font-size:13px;margin-left:auto}
+.tabs{display:flex;gap:6px;padding:16px 20px 0;flex-wrap:wrap;max-width:1060px;margin:0 auto}
+.tabs button{background:none;border:1px solid transparent;color:var(--mu);padding:10px 18px;font-size:14px;letter-spacing:.04em;transition:.25s}
+.tabs button:hover{color:var(--tx)}
+.tabs button.on{color:var(--g2);border-color:var(--ln);background:#0a0a0a}
+main{max-width:1060px;margin:0 auto;padding:24px 20px}
+section.tab{display:none}
+section.tab.on{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tabhead{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.tabhead h2{font-size:26px}
+.tabhead p{color:var(--mu);font-size:13px}
+/* product list */
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.pcard{background:#0a0a0a;border:1px solid var(--ln);padding:14px;display:flex;flex-direction:column;gap:10px}
+.pcard .thumb{aspect-ratio:4/3;background:linear-gradient(135deg,#1a140a,#2a2010);border:1px solid var(--ln);display:grid;place-items:center;font:italic 400 40px 'Bodoni Moda',serif;color:#ffffff2e;overflow:hidden}
+.pcard .thumb img{width:100%;height:100%;object-fit:cover}
+.pcard h3{font-size:17px}
+.pcard .meta{font-size:13px;color:var(--mu)}
+.pcard .price{font:400 18px 'Bodoni Moda',serif;color:var(--g2)}
+.pcard .acts{display:flex;gap:8px;margin-top:auto}
+.badge{display:inline-block;font-size:10px;letter-spacing:.08em;padding:2px 9px;border:1px solid var(--ln);color:var(--g1);text-transform:uppercase}
+.badge.off{color:var(--bad);border-color:#e08a7a44}
+/* editor */
+#editor{background:#0a0a0a;border:1px solid var(--g1);padding:22px;margin-bottom:26px;display:none}
+#editor.on{display:block;animation:fade .3s}
+#editor h3{font-size:22px;margin-bottom:18px}
+.egrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.egrid .full{grid-column:1/-1}
+.imgrow{display:flex;gap:14px;align-items:flex-start}
+.imgrow .prev{width:110px;height:82px;object-fit:cover;border:1px solid var(--ln);background:#111;flex:0 0 auto}
+.ebtns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+/* categories */
+.clist{display:grid;gap:10px}
+.crow{display:flex;gap:10px;align-items:center;background:#0a0a0a;border:1px solid var(--ln);padding:10px 14px}
+.crow input{max-width:280px}
+.crow .cnt{color:var(--mu);font-size:13px;margin-left:auto;white-space:nowrap}
+.addrow{display:flex;gap:10px;margin-bottom:18px}
+.addrow input{max-width:340px}
+/* gallery */
+.gtools{background:#0a0a0a;border:1px solid var(--ln);padding:18px;margin-bottom:18px}
+.gtools p{color:var(--mu);font-size:13px;margin-top:10px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.gitem{position:relative;aspect-ratio:3/4;background:#111;border:1px solid var(--ln);overflow:hidden}
+.gitem img,.gitem video{width:100%;height:100%;object-fit:cover}
+.gitem button{position:absolute;right:6px;top:6px;background:#000c;border:1px solid #e08a7a88;color:var(--bad);width:26px;height:26px;font-size:14px;line-height:1;opacity:0;transition:.2s}
+.gitem:hover button{opacity:1}
+.gitem .vn{position:absolute;left:6px;bottom:6px;background:#000c;font-size:10px;padding:2px 7px;letter-spacing:.06em}
+/* contact */
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
+.cform .full{grid-column:1/-1}
+/* save bar */
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0a0a0af2;backdrop-filter:blur(10px);border-top:1px solid var(--ln);padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.savebar .st{font-size:14px;color:var(--mu)}
+.savebar .st.dirty{color:var(--g2)}
+.savebar .st.ok{color:var(--ok)}
+.savebar .sp{margin-left:auto;display:flex;gap:10px}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:#111;border:1px solid var(--g1);color:var(--tx);padding:14px 26px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:.35s;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%)}
+#toast.err{border-color:var(--bad);color:var(--bad)}
+.note{font-size:12px;color:#6b665e;margin-top:8px}
+@media(max-width:700px){
+  .egrid,.cform,.row2{grid-template-columns:1fr}
+  .tabs{gap:4px}
+  .tabs button{padding:9px 13px;font-size:13px}
+  header .who{width:100%;margin:0}
+  .savebar .sp{width:100%}
+  .savebar .sp .btn{flex:1;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="logo"><small>✦</small>ATMACA MOBİLYA</div>
+  <h1>Yönetim Paneli</h1>
+  <p class="sub">Ürünleri, fiyatları, görselleri ve iletişim bilgilerini buradan yönetin.</p>
+
+  <div class="fld"><label>GitHub Token</label><input id="tok" type="password" placeholder="ghp_ ... veya gho_ ..." autocomplete="off"></div>
+  <div class="row2">
+    <div class="fld"><label>Sahip (Owner)</label><input id="own" value="qkn00"></div>
+    <div class="fld"><label>Depo (Repo)</label><input id="rep" value="atmaca-mobilya"></div>
+  </div>
+
+  <div class="hint">
+    <strong>Token nasıl alınır? (bir kez, 1 dakika)</strong>
+    <ol>
+      <li><a href="https://github.com/settings/tokens/new?scopes=repo&description=Atmaca%20Panel" target="_blank" rel="noopener">github.com/settings/tokens/new</a> adresini açın</li>
+      <li>Note: <b>Atmaca Panel</b> yazın</li>
+      <li>Scopes altında <b>repo</b> kutusunu işaretleyin</li>
+      <li><b>Generate token</b> deyip çıkan kodu kopyalayıp yukarıya yapıştırın</li>
+    </ol>
+    Token yalnızca bu tarayıcıda saklanır, siteye asla gömülmez. Güvenli: istediğinizde GitHub'dan silebilirsiniz.
+  </div>
+
+  <button class="btn gold" id="connect" style="width:100%">Bağlan</button>
+  <div id="loginMsg"></div>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <div class="logo"><small>✦</small>ATMACA · YÖNETİM</div>
+    <a class="btn sm" href="./" target="_blank" rel="noopener">Siteyi Gör ↗</a>
+    <span class="who" id="who"></span>
+    <button class="btn sm" id="logout">Çıkış</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="on" data-t="products">Ürünler</button>
+    <button data-t="cats">Kategoriler</button>
+    <button data-t="gallery">Galeri</button>
+    <button data-t="contact">İletişim</button>
+  </nav>
+
+  <main>
+    <!-- ÜRÜNLER -->
+    <section class="tab on" id="t-products">
+      <div class="tabhead">
+        <div><h2>Ürünler</h2><p>Fiyat, stok, etiket ve görsel buradan yönetilir.</p></div>
+        <button class="btn gold" id="addProd">+ Yeni Ürün</button>
+      </div>
+
+      <div id="editor">
+        <h3 id="edTitle">Yeni Ürün</h3>
+        <div class="egrid">
+          <div class="fld"><label>Ürün adı</label><input id="e_name" placeholder="Milano Koltuk Takımı"></div>
+          <div class="fld"><label>Kategori</label><select id="e_cat"></select></div>
+          <div class="fld"><label>Fiyat (₺)</label><input id="e_price" type="number" inputmode="numeric" min="0" step="100" placeholder="42500"></div>
+          <div class="fld"><label>Ölçü / bilgi</label><input id="e_dims" placeholder="240×90×85 cm"></div>
+          <div class="fld"><label>Etiket</label><select id="e_tag"><option value="">—</option><option>Yeni</option><option>Çok Satan</option><option>İndirimde</option></select></div>
+          <div class="fld"><label>Stok</label><select id="e_stock"><option value="1">Stokta var</option><option value="0">Tükendi</option></select></div>
+          <div class="fld full"><label>Ürün görseli</label>
+            <div class="imgrow">
+              <img class="prev" id="e_prev" alt="" hidden>
+              <div style="flex:1">
+                <input type="file" id="e_file" accept="image/*" style="border:1px dashed var(--ln);padding:10px">
+                <div class="note" id="e_imgnote">Görsel seçilmedi — seçilirse images/ klasörüne yüklenir ve otomatik küçültülür.</div>
+                <button class="btn sm danger" id="e_clearimg" style="margin-top:8px;display:none">Görseli kaldır</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ebtns">
+          <button class="btn gold" id="e_save">Kaydet</button>
+          <button class="btn" id="e_cancel">Vazgeç</button>
+        </div>
+      </div>
+
+      <div class="plist" id="plist"></div>
+    </section>
+
+    <!-- KATEGORİLER -->
+    <section class="tab" id="t-cats">
+      <div class="tabhead"><div><h2>Kategoriler</h2><p>Yeni ekleyin, yeniden adlandırın, silin.</p></div></div>
+      <div class="addrow">
+        <input id="catNew" placeholder="Yeni kategori adı">
+        <button class="btn gold" id="catAdd">Ekle</button>
+      </div>
+      <div class="clist" id="clist"></div>
+      <p class="note">Kategori silerseniz o kategorideki ürünler otomatik olarak ilk kategoriye taşınır.</p>
+    </section>
+
+    <!-- GALERİ -->
+    <section class="tab" id="t-gallery">
+      <div class="tabhead"><div><h2>Galeri</h2><p>Sitedeki galeri bölümüne görsel/video ekleyin.</p></div></div>
+      <div class="gtools">
+        <label>Görsel / video yükle (çoklu seçilebilir)</label>
+        <input type="file" id="gFiles" accept="image/*,video/*" multiple style="border:1px dashed var(--ln);padding:12px">
+        <p>Görseller otomatik olarak 1600px'e küçültülür. Videoda sınırlama: en fazla 20 MB. Yüklenen dosyalar <b>Kaydet ve Yayınla</b> ile siteye düşer.</p>
+      </div>
+      <div class="ggrid" id="ggrid"></div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section class="tab" id="t-contact">
+      <div class="tabhead"><div><h2>İletişim</h2><p>Mağaza bilgileri ve WhatsApp numarası.</p></div></div>
+      <div class="cform">
+        <div class="fld full"><label>Adres</label><input id="c_address"></div>
+        <div class="fld"><label>Çalışma saatleri</label><input id="c_hours"></div>
+        <div class="fld"><label>Yetkili adı</label><input id="c_phone_name" placeholder="Ömer Atmaca"></div>
+        <div class="fld"><label>Telefon (görünen)</label><input id="c_phone_display" placeholder="+90 546 647 14 92"></div>
+        <div class="fld"><label>Telefon (tel: bağlantısı)</label><input id="c_phone_tel" placeholder="+905466471492"></div>
+        <div class="fld full"><label>WhatsApp numarası (sadece rakam, 90 ile başlar)</label><input id="c_whatsapp" inputmode="numeric" placeholder="905466471492"></div>
+        <div class="fld full"><label>Instagram adresi</label><input id="c_instagram" placeholder="https://www.instagram.com/atmacamobilya_"></div>
+        <div class="fld full"><label>Google Maps arama terimi</label><input id="c_maps" placeholder="Atmaca Mobilya"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="savebar">
+    <span class="st" id="stMsg">Değişiklik yok</span>
+    <div class="sp">
+      <button class="btn" id="reloadBtn">Yeniden Yükle</button>
+      <button class="btn gold" id="saveBtn" disabled>Kaydet ve Yayınla</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS={tok:"am_tok",own:"am_own",rep:"am_rep"};
+let T="",OWN="",REP="",DATA=null,SHA="",DIRTY=false,QUEUE=[],EDITS={idx:-1,pendingImg:null};
+
+// ---------- GitHub API ----------
+async function api(method,path,payload){
+  const r=await fetch("https://api.github.com"+path,{method,
+    headers:{Authorization:"Bearer "+T,Accept:"application/vnd.github+json","Content-Type":"application/json"},
+    body:payload!==undefined?JSON.stringify(payload):undefined});
+  if(!r.ok){let m="";try{m=(await r.json()).message||""}catch(e){}
+    const err=new Error(r.status+(m?" — "+m:""));err.status=r.status;throw err}
+  return r.json();
+}
+const b64enc=s=>{const b=new TextEncoder().encode(s);let bin="";for(let i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]);return btoa(bin)};
+const b64dec=s=>{const bin=atob(s.replace(/\n/g,""));const b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return new TextDecoder().decode(b)};
+async function getFile(path){const j=await api("GET",`/repos/${OWN}/${REP}/contents/${path}`);return{sha:j.sha,text:j.content?b64dec(j.content):""}}
+async function putFile(path,b64,msg,sha){
+  const body={message:msg,content:b64};if(sha)body.sha=sha;
+  return api("PUT",`/repos/${OWN}/${REP}/contents/${path}`,body);
+}
+function toast(msg,err){const t=$("#toast");t.textContent=msg;t.className=err?"on err":"on";clearTimeout(t._h);t._h=setTimeout(()=>t.className="",4200)}
+
+// ---------- dosya hazırlama ----------
+function fileToB64(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result.split(",")[1]);fr.onerror=rej;fr.readAsDataURL(file)})}
+async function compressImage(file,max=1600,q=.82){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+    let{width:w,height:h}=img;
+    if(Math.max(w,h)>max){const r=max/Math.max(w,h);w=Math.round(w*r);h=Math.round(h*r)}
+    const c=document.createElement("canvas");c.width=w;c.height=h;
+    c.getContext("2d").drawImage(img,0,0,w,h);
+    const dataUrl=c.toDataURL("image/jpeg",q);
+    return {b64:dataUrl.split(",")[1],name:file.name.replace(/\.[^.]+$/,"")+".jpg"};
+  }finally{URL.revokeObjectURL(url)}
+}
+async function prepareFile(file,isVideo){
+  if(isVideo){
+    if(file.size>20*1024*1024)throw new Error(file.name+": video 20 MB sınırını aşıyor");
+    return {b64:await fileToB64(file),name:file.name.replace(/\s+/g,"-")};
+  }
+  const r=await compressImage(file);
+  return r;
+}
+const uniqueName=name=>`P-${Date.now()}-${name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
+
+// ---------- dirty ----------
+function setDirty(v){DIRTY=v;const s=$("#stMsg");const b=$("#saveBtn");
+  if(v){s.textContent="● Kaydedilmemiş değişiklik var";s.className="st dirty";b.disabled=false}
+  else{s.textContent="Değişiklik yok";s.className="st";b.disabled=!QUEUE.length}
+  if(!v&&QUEUE.length){s.textContent=`● ${QUEUE.length} dosya yüklenmeye hazır`;s.className="st dirty";b.disabled=false}
+}
+addEventListener("beforeunload",e=>{if(DIRTY){e.preventDefault();e.returnValue=""}});
+
+// ---------- render: ürünler ----------
+function renderCats(){const sel=$("#e_cat");const cur=sel.value;sel.innerHTML=(DATA.categories||[]).map(c=>`<option>${esc(c)}</option>`).join("");if(cur)sel.value=cur;renderCatList()}
+function renderProds(){
+  $("#plist").innerHTML=(DATA.products||[]).map((p,i)=>`
+    <div class="pcard">
+      <div class="thumb">${p.img?`<img src="images/${esc(p.img)}" alt="">`:esc((p.name||"?")[0])}</div>
+      <h3>${esc(p.name)}</h3>
+      <div class="meta">${esc(p.cat)} · ${esc(p.dims||"—")}</div>
+      <div class="price">${p.price>0?Number(p.price).toLocaleString("tr-TR")+" ₺":"Fiyat yok"}</div>
+      <div><span class="badge">${esc(p.tag||"standart")}</span> <span class="badge ${p.stock?"":"off"}">${p.stock?"stokta":"tükenen"}</span></div>
+      <div class="acts"><button class="btn sm" data-ed="${i}">Düzenle</button><button class="btn sm danger" data-del="${i}">Sil</button></div>
+    </div>`).join("")||`<p style="color:var(--mu)">Henüz ürün yok.</p>`;
+}
+document.addEventListener("click",e=>{
+  const ed=e.target.closest("[data-ed]"),del=e.target.closest("[data-del]");
+  if(ed)openEditor(+ed.dataset.ed);
+  if(del){
+    const i=+del.dataset.del;
+    if(confirm(`"${DATA.products[i].name}" silinsin mi?`)){DATA.products.splice(i,1);setDirty(true);renderProds()}
+  }
+});
+function openEditor(i){
+  EDITS.idx=i;EDITS.pendingImg=null;
+  const p=i>=0?DATA.products[i]:null;
+  $("#edTitle").textContent=p?"Ürünü Düzenle":"Yeni Ürün";
+  $("#e_name").value=p?p.name:"";
+  renderCats();
+  $("#e_cat").value=p&&p.cat?p.cat:(DATA.categories||[""])[0]||"";
+  $("#e_price").value=p&&p.price?p.price:"";
+  $("#e_dims").value=p?p.dims||"":"";
+  $("#e_tag").value=p?p.tag||"":"";
+  $("#e_stock").value=p?(p.stock?1:0):1;
+  const prev=$("#e_prev"),note=$("#e_imgnote"),clr=$("#e_clearimg");
+  if(p&&p.img){prev.src="images/"+p.img;prev.hidden=false;note.textContent="Mevcut görsel: "+p.img;clr.style.display=""}
+  else{prev.hidden=true;prev.removeAttribute("src");note.textContent="Görsel seçilmedi — seçilirse images/ klasörüne yüklenir ve otomatik küçültülür.";clr.style.display="none"}
+  $("#e_file").value="";
+  $("#editor").classList.add("on");
+  $("#editor").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("#addProd").onclick=()=>openEditor(-1);
+$("#e_cancel").onclick=()=>$("#editor").classList.remove("on");
+$("#e_clearimg").onclick=()=>{EDITS.clearImg=true;$("#e_prev").hidden=true;$("#e_clearimg").style.display="none";$("#e_imgnote").textContent="Görsel kaldırılacak (Kaydet ile onaylanır)."};
+$("#e_file").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const{b64,name}=await compressImage(f);
+    EDITS.pendingImg={b64,name:uniqueName(name)};
+    const prev=$("#e_prev");prev.src="data:image/jpeg;base64,"+b64;prev.hidden=false;
+    $("#e_imgnote").textContent="Yeni görsel hazır: "+f.name+" (Kaydet ile yüklenir)";
+    $("#e_clearimg").style.display="";
+  }catch(err){toast("Görsel hatası: "+err.message,true)}
+};
+$("#e_save").onclick=async()=>{
+  const name=$("#e_name").value.trim();
+  if(!name)return toast("Ürün adı gerekli",true);
+  const p={name,cat:$("#e_cat").value,price:+$("#e_price").value||0,dims:$("#e_dims").value.trim(),stock:+$("#e_stock").value,tag:$("#e_tag").value,img:""};
+  const old=EDITS.idx>=0?DATA.products[EDITS.idx]:null;
+  p.img=old?old.img||"":"";
+  if(EDITS.clearImg)p.img="";
+  if(EDITS.pendingImg){QUEUE.push({path:"images/"+EDITS.pendingImg.name,b64:EDITS.pendingImg.b64});p.img=EDITS.pendingImg.name}
+  if(EDITS.idx>=0)DATA.products[EDITS.idx]=p;else DATA.products.push(p);
+  setDirty(true);renderProds();$("#editor").classList.remove("on");
+  toast(EDITS.pendingImg?"Görsel kuyruğa alındı — 'Kaydet ve Yayınla' ile yayına girer":"Ürün kaydedildi (yayın için kaydedin)");
+};
+
+// ---------- kategoriler ----------
+function renderCatList(){
+  $("#clist").innerHTML=(DATA.categories||[]).map((c,i)=>{
+    const n=(DATA.products||[]).filter(p=>p.cat===c).length;
+    return `<div class="crow"><input value="${esc(c)}" data-ci="${i}"><span class="cnt">${n} ürün</span><button class="btn sm danger" data-cd="${i}">Sil</button></div>`;
+  }).join("");
+}
+$("#catAdd").onclick=()=>{
+  const v=$("#catNew").value.trim();if(!v)return;
+  DATA.categories=DATA.categories||[];
+  if(DATA.categories.includes(v))return toast("Bu kategori zaten var",true);
+  DATA.categories.push(v);$("#catNew").value="";setDirty(true);renderCats();toast("Kategori eklendi");
+};
+document.addEventListener("change",e=>{
+  const ci=e.target.dataset&&e.target.dataset.ci;
+  if(ci!==undefined){
+    const i=+ci,old=DATA.categories[i],nu=e.target.value.trim();
+    if(!nu||nu===old)return renderCatList();
+    DATA.categories[i]=nu;
+    (DATA.products||[]).forEach(p=>{if(p.cat===old)p.cat=nu});
+    setDirty(true);renderProds();toast(`"${old}" → "${nu}" yeniden adlandırıldı`);
+  }
+});
+document.addEventListener("click",e=>{
+  const cd=e.target.closest("[data-cd]");if(!cd)return;
+  const i=+cd.dataset.cd,cat=DATA.categories[i];
+  if(DATA.categories.length<=1)return toast("Son kategori silinemez",true);
+  const n=(DATA.products||[]).filter(p=>p.cat===cat).length;
+  if(n&&!confirm(`"${cat}" silinsin mi? ${n} ürün "${DATA.categories[0]}" kategorisine taşınacak.`))return;
+  (DATA.products||[]).forEach(p=>{if(p.cat===cat)p.cat=DATA.categories[0]});
+  DATA.categories.splice(i,1);setDirty(true);renderCats();renderProds();
+});
+
+// ---------- galeri ----------
+function renderGal(){
+  $("#ggrid").innerHTML=(DATA.gallery||[]).map((f,i)=>{
+    const v=/\.mp4$/i.test(f);
+    const media=v?`<video src="images/${esc(f)}" muted preload="metadata"></video>`:`<img src="images/${esc(f)}" alt="" loading="lazy">`;
+    return `<div class="gitem">${media}${v?'<span class="vn">▶ video</span>':""}<button data-gd="${i}" title="Listeden çıkar">×</button></div>`;
+  }).join("")||`<p style="color:var(--mu)">Galeri boş.</p>`;
+}
+document.addEventListener("click",e=>{
+  const gd=e.target.closest("[data-gd]");if(!gd)return;
+  const i=+gd.dataset.gd;
+  if(confirm("Bu öğe galeri listesinden çıkarılsın mı? (Dosya depoda kalır, sadece sitede görünmez)")){
+    DATA.gallery.splice(i,1);setDirty(true);renderGal();
+  }
+});
+$("#gFiles").onchange=async e=>{
+  const files=[...e.target.files];if(!files.length)return;
+  let ok=0;
+  for(const f of files){
+    try{
+      const isV=/^video\//.test(f.type);
+      const{b64,name}=await prepareFile(f,isV);
+      QUEUE.push({path:"images/"+uniqueName(name),b64,fileName:uniqueName(name)});
+      DATA.gallery.push(QUEUE[QUEUE.length-1].fileName);ok++;
+    }catch(err){toast(err.message,true)}
+  }
+  e.target.value="";
+  if(ok){setDirty(true);renderGal();toast(`${ok} dosya kuyruğa alındı — "Kaydet ve Yayınla" ile yayına girer`)}
+};
+
+// ---------- iletişim ----------
+const CFIELDS=["address","hours","phone_name","phone_display","phone_tel","whatsapp","instagram","maps"];
+function renderContact(){
+  CFIELDS.forEach(k=>{const el=$("#c_"+k);if(el)el.value=DATA.contact&&DATA.contact[k]!=null?DATA.contact[k]:""});
+}
+document.addEventListener("input",e=>{
+  const m=/^c_(.+)$/.exec(e.target.id||"");
+  if(m&&CFIELDS.includes(m[1])){DATA.contact=DATA.contact||{};DATA.contact[m[1]]=e.target.value;setDirty(true)}
+});
+
+// ---------- kaydet ----------
+$("#saveBtn").onclick=async()=>{
+  const btn=$("#saveBtn");btn.disabled=true;btn.textContent="Yayınlanıyor…";
+  const st=$("#stMsg");st.textContent="GitHub'a gönderiliyor…";st.className="st dirty";
+  try{
+    // 1) kuyruktaki dosyalar
+    for(const q of QUEUE){
+      await putFile(q.path,q.b64,`panel: ${q.fileName||q.path.split("/").pop()} yüklendi`);
+    }
+    // 2) data.json
+    DATA.updated=new Date().toISOString().slice(0,10);
+    const text=JSON.stringify(DATA,null,2);
+    let res;
+    try{res=await putFile("data.json",b64enc(text),"panel: içerik güncellendi",SHA)}
+    catch(err){
+      if(err.status===409||err.status===422){const f=await getFile("data.json");SHA=f.sha;res=await putFile("data.json",b64enc(text),"panel: içerik güncellendi",SHA)}
+      else throw err;
+    }
+    if(res&&res.content)SHA=res.content.sha;
+    QUEUE=[];DIRTY=false;
+    st.textContent="✓ Yayınlandı — site ~1 dakika içinde güncellenir";st.className="st ok";
+    btn.textContent="Kaydet ve Yayınla";setDirty(false);
+    toast("✓ Yayınlandı! GitHub Pages bir dakikada günceller.");
+  }catch(err){
+    btn.disabled=false;btn.textContent="Kaydet ve Yayınla";
+    st.textContent="Hata: "+err.message;st.className="st";
+    toast("Kaydetme hatası: "+err.message,true);
+    setDirty(true);
+  }
+};
+$("#reloadBtn").onclick=()=>{if(DIRTY&&!confirm("Kaydedilmemiş değişiklikler silinecek. Yeniden yüklensin mi?"))return;loadData(true)};
+
+// ---------- sekmeler ----------
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));
+  document.querySelectorAll("section.tab").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");$("#t-"+b.dataset.t).classList.add("on");
+});
+
+// ---------- bağlantı ----------
+async function loadData(rerender){
+  const f=await getFile("data.json");
+  SHA=f.sha;DATA=JSON.parse(f.text);
+  DATA.products=DATA.products||[];DATA.categories=DATA.categories||[];DATA.gallery=DATA.gallery||[];DATA.contact=DATA.contact||{};
+  DIRTY=false;QUEUE=[];
+  renderCats();renderProds();renderGal();renderContact();setDirty(false);
+  if(rerender)toast("Veri yeniden yüklendi");
+}
+async function connect(){
+  const msg=$("#loginMsg");msg.textContent="Bağlanıyor…";msg.className="";
+  T=$("#tok").value.trim();OWN=$("#own").value.trim();REP=$("#rep").value.trim();
+  if(!T)return msg.className="err",msg.textContent="Token gerekli";
+  try{
+    const u=await api("GET","/user");
+    await loadData(false);
+    localStorage.setItem(LS.tok,T);localStorage.setItem(LS.own,OWN);localStorage.setItem(LS.rep,REP);
+    msg.className="ok";msg.textContent="✓ "+u.login+" olarak bağlandınız";
+    $("#who").textContent=u.login+" · "+OWN+"/"+REP;
+    $("#login").hidden=true;$("#app").hidden=false;
+    toast("Panel hazır ✦");
+  }catch(err){
+    T="";
+    msg.className="err";
+    if(err.status===401)msg.textContent="Token geçersiz veya süresi dolmuş. Yeni token alın.";
+    else if(err.status===404)msg.textContent="Depo veya data.json bulunamadı. Sahip/Depo adlarını kontrol edin.";
+    else msg.textContent="Bağlantı hatası: "+err.message;
+  }
+}
+$("#connect").onclick=connect;
+$("#tok").addEventListener("keydown",e=>{if(e.key==="Enter")connect()});
+$("#logout").onclick=()=>{localStorage.removeItem(LS.tok);location.reload()};
+
+// oturum açıksa direkt dene
+(async()=>{
+  const t=localStorage.getItem(LS.tok);
+  if(t){$("#tok").value=t;$("#own").value=localStorage.getItem(LS.own)||"qkn00";$("#rep").value=localStorage.getItem(LS.rep)||"atmaca-mobilya";connect()}
+})();
+</script>
+</body>
+</html>

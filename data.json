@@ -1,0 +1,41 @@
+{
+  "updated": "2026-12-08",
+  "contact": {
+    "address": "[ADRES BURAYA]",
+    "hours": "Pzt–Cmt 09:00 – 19:00",
+    "phone_name": "Ömer Atmaca",
+    "phone_display": "+90 546 647 14 92",
+    "phone_tel": "+905466471492",
+    "whatsapp": "905466471492",
+    "instagram": "https://www.instagram.com/atmacamobilya_",
+    "maps_query": "Atmaca Mobilya"
+  },
+  "categories": ["Salon", "Yatak Odası", "Yemek Odası", "Genç & Çocuk", "Mutfak"],
+  "products": [
+    {"name": "Milano Koltuk Takımı", "cat": "Salon", "price": 42500, "dims": "240×90×85 cm", "stock": 1, "tag": "Yeni", "img": ""},
+    {"name": "Roma Köşe Koltuk", "cat": "Salon", "price": 58900, "dims": "300×210×85 cm", "stock": 1, "tag": "Çok Satan", "img": ""},
+    {"name": "Venedik TV Ünitesi", "cat": "Salon", "price": 14900, "dims": "180×40×50 cm", "stock": 1, "tag": "", "img": ""},
+    {"name": "Sorrento Berjer", "cat": "Salon", "price": 9800, "dims": "80×80×95 cm", "stock": 0, "tag": "", "img": ""},
+    {"name": "Aria Yatak Odası Takımı", "cat": "Yatak Odası", "price": 74000, "dims": "Karyola + 2 komodin + şifonyer", "stock": 1, "tag": "Çok Satan", "img": ""},
+    {"name": "Luna Karyola", "cat": "Yatak Odası", "price": 21500, "dims": "160×200 cm", "stock": 1, "tag": "", "img": ""},
+    {"name": "Selin Gardırop", "cat": "Yatak Odası", "price": 32000, "dims": "220×60×230 cm", "stock": 1, "tag": "İndirimde", "img": ""},
+    {"name": "Nora Makyaj Masası", "cat": "Yatak Odası", "price": 8900, "dims": "100×45×140 cm", "stock": 1, "tag": "Yeni", "img": ""},
+    {"name": "Elit Yemek Odası", "cat": "Yemek Odası", "price": 49500, "dims": "Masa + 6 sandalye", "stock": 1, "tag": "", "img": ""},
+    {"name": "Palmira Konsol", "cat": "Yemek Odası", "price": 12800, "dims": "140×35×80 cm", "stock": 1, "tag": "", "img": ""},
+    {"name": "Ada Genç Odası", "cat": "Genç & Çocuk", "price": 38000, "dims": "Yatak + dolap + çalışma masası", "stock": 1, "tag": "Yeni", "img": ""},
+    {"name": "Mina Mutfak Masası Seti", "cat": "Mutfak", "price": 16500, "dims": "Masa + 4 sandalye", "stock": 0, "tag": "", "img": ""}
+  ],
+  "gallery": [
+    "IMG-20261208-WA0002.jpg", "IMG-20261208-WA0003.jpg", "IMG-20261208-WA0004.jpg", "IMG-20261208-WA0005.jpg",
+    "IMG-20261208-WA0007.jpg", "IMG-20261208-WA0009.jpg", "IMG-20261208-WA0011.jpg", "IMG-20261208-WA0012.jpg",
+    "IMG-20261208-WA0013.jpg", "IMG-20261208-WA0014.jpg", "IMG-20261208-WA0015.jpg", "IMG-20261208-WA0016.jpg",
+    "IMG-20261208-WA0017.jpg", "IMG-20261208-WA0018.jpg", "IMG-20261208-WA0019.jpg", "IMG-20261208-WA0020.jpg",
+    "IMG-20261208-WA0021.jpg", "IMG-20261208-WA0022.jpg", "IMG-20261208-WA0023.jpg", "IMG-20261208-WA0024.jpg",
+    "IMG-20261208-WA0025.jpg", "IMG-20261208-WA0026.jpg", "IMG-20261208-WA0027.jpg", "IMG-20261208-WA0028.jpg",
+    "IMG-20261208-WA0029.jpg", "IMG-20261208-WA0030.jpg", "IMG-20261208-WA0031.jpg", "IMG-20261208-WA0032.jpg",
+    "IMG-20261208-WA0033.jpg", "IMG-20261208-WA0034.jpg", "IMG-20261208-WA0035.jpg", "IMG-20261208-WA0036.jpg",
+    "IMG-20261208-WA0037.jpg", "IMG-20261208-WA0038.jpg", "IMG-20261208-WA0039.jpg", "IMG-20261208-WA0040.jpg",
+    "IMG-20261208-WA0041.jpg", "IMG-20261208-WA0042.jpg", "IMG-20261208-WA0043.jpg", "IMG-20261208-WA0046.jpg",
+    "IMG-20261208-WA0047.jpg", "VID-20261208-WA0044.mp4", "VID-20261208-WA0045.mp4"
+  ]
+}

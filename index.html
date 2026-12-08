@@ -66,12 +66,14 @@ header a:hover{color:var(--g2)}
 .card{opacity:0;transform:translateY(26px);transition:.8s}
 .card.in{opacity:1;transform:none}
 .card .ph{aspect-ratio:4/3;position:relative;border:1px solid var(--ln);overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .card .ph b{position:absolute;inset:0;display:grid;place-items:center;font:italic 400 64px 'Bodoni Moda',serif;color:#ffffff22}
-.card .tag{position:absolute;left:12px;top:12px;background:#000a;border:1px solid var(--ln);font-size:11px;padding:3px 10px;letter-spacing:.06em}
+.card .tag{position:absolute;left:12px;top:12px;background:#000a;border:1px solid var(--ln);font-size:11px;padding:3px 10px;letter-spacing:.06em;z-index:2}
 .card h3{font-size:22px;margin:14px 0 6px}
 .card small{color:var(--mu)}
-.card .row{display:flex;justify-content:flex-end;align-items:center;margin-top:12px}
-.card .row a{font-size:14px;border-bottom:1px solid var(--g1)}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.card .pr{font:400 20px 'Bodoni Moda',serif}
+.card .row a{font-size:14px;border-bottom:1px solid var(--g1);white-space:nowrap}
 .more{text-align:center;margin-top:50px}
 /* gallery — full-bleed luxury lookbook */
 .gal-head{text-align:center;margin-bottom:48px;padding:0 28px}
@@ -185,15 +187,20 @@ footer small{display:block;margin-top:40px;color:#6b665e}
     <span class="eyebrow">Mağazamızdan</span>
     <h2>Galeri</h2>
     <div class="rule"></div>
-    <div class="gal-sub">41 fotoğraf · 2 video</div>
+    <div class="gal-sub" id="galsub"></div>
   </div>
   <div class="gal" id="gal"></div>
 </section>
 
 <section id="magaza"><div class="wrap store">
   <div class="rv"><span class="eyebrow">Mağazamız</span><h2>Bizi ziyaret edin.</h2>
-    <dl><dt>Adres</dt><dd>[ADRES BURAYA]</dd><dt>Saatler</dt><dd>Pzt–Cmt 09:00 – 19:00</dd><dt>Telefon</dt><dd>Ömer Atmaca · <a href="tel:+905466471492" style="color:var(--tx)">+90 546 647 14 92</a></dd><dt>Instagram</dt><dd><a href="https://www.instagram.com/atmacamobilya_" style="color:var(--tx)" target="_blank" rel="noopener">@atmacamobilya_</a></dd></dl>
-    <a class="btn gold" href="https://www.google.com/maps/search/Atmaca+Mobilya" target="_blank" rel="noopener">Yol Tarifi Al</a>
+    <dl>
+      <dt>Adres</dt><dd id="c-addr">—</dd>
+      <dt>Saatler</dt><dd id="c-hours">—</dd>
+      <dt>Telefon</dt><dd id="c-phone">—</dd>
+      <dt>Instagram</dt><dd><a id="c-ig" href="#" target="_blank" rel="noopener">—</a></dd>
+    </dl>
+    <a class="btn gold" id="c-maps" href="https://www.google.com/maps/search/Atmaca+Mobilya" target="_blank" rel="noopener">Yol Tarifi Al</a>
   </div>
   <div class="rv"><span class="eyebrow">İletişim</span>
     <form action="https://formspree.io/f/FORM_KODUNUZ" method="POST"><input name="ad" placeholder="Adınız" required><input name="telefon" placeholder="Telefon" required><textarea name="mesaj" rows="4" placeholder="Mesajınız"></textarea><button class="btn gold">Gönder</button></form>
@@ -211,61 +218,85 @@ footer small{display:block;margin-top:40px;color:#6b665e}
 <div id="lb"><span class="brand"><b>✦</b>Atmaca Mobilya · Galeri</span><span class="x" id="lbx">×</span><span class="nv pv" id="lbp">‹</span><span class="cnt" id="lbc"></span><span class="nv nx" id="lbn">›</span><div id="lbm"></div><div id="lbstrip"></div></div>
 
 <script>
-const WA="905466471492"; // WhatsApp numarası (Ömer Atmaca, başında + olmadan)
-const P=[
-["Milano Koltuk Takımı","Salon",42500,"240×90×85 cm",1,"Yeni"],["Roma Köşe Koltuk","Salon",58900,"300×210×85 cm",1,"Çok Satan"],["Venedik TV Ünitesi","Salon",14900,"180×40×50 cm",1,""],["Sorrento Berjer","Salon",9800,"80×80×95 cm",0,""],
-["Aria Yatak Odası Takımı","Yatak Odası",74000,"Karyola + 2 komodin + şifonyer",1,"Çok Satan"],["Luna Karyola","Yatak Odası",21500,"160×200 cm",1,""],["Selin Gardırop","Yatak Odası",32000,"220×60×230 cm",1,"İndirimde"],["Nora Makyaj Masası","Yatak Odası",8900,"100×45×140 cm",1,"Yeni"],
-["Elit Yemek Odası","Yemek Odası",49500,"Masa + 6 sandalye",1,""],["Palmira Konsol","Yemek Odası",12800,"140×35×80 cm",1,""],["Ada Genç Odası","Genç & Çocuk",38000,"Yatak + dolap + çalışma masası",1,"Yeni"],["Mina Mutfak Masası Seti","Mutfak",16500,"Masa + 4 sandalye",0,""]];
+// Varsayılan veri — data.json yüklenemezse devreye girer. Asıl kaynak: data.json (yönetici panelinden güncellenir)
+const DEF={
+ contact:{address:"[ADRES BURAYA]",hours:"Pzt–Cmt 09:00 – 19:00",phone_name:"Ömer Atmaca",phone_display:"+90 546 647 14 92",phone_tel:"+905466471492",whatsapp:"905466471492",instagram:"https://www.instagram.com/atmacamobilya_",maps_query:"Atmaca Mobilya"},
+ categories:["Salon","Yatak Odası","Yemek Odası","Genç & Çocuk","Mutfak"],
+ products:[
+ {name:"Milano Koltuk Takımı",cat:"Salon",price:42500,dims:"240×90×85 cm",stock:1,tag:"Yeni",img:""},
+ {name:"Roma Köşe Koltuk",cat:"Salon",price:58900,dims:"300×210×85 cm",stock:1,tag:"Çok Satan",img:""},
+ {name:"Venedik TV Ünitesi",cat:"Salon",price:14900,dims:"180×40×50 cm",stock:1,tag:"",img:""},
+ {name:"Sorrento Berjer",cat:"Salon",price:9800,dims:"80×80×95 cm",stock:0,tag:"",img:""},
+ {name:"Aria Yatak Odası Takımı",cat:"Yatak Odası",price:74000,dims:"Karyola + 2 komodin + şifonyer",stock:1,tag:"Çok Satan",img:""},
+ {name:"Luna Karyola",cat:"Yatak Odası",price:21500,dims:"160×200 cm",stock:1,tag:"",img:""},
+ {name:"Selin Gardırop",cat:"Yatak Odası",price:32000,dims:"220×60×230 cm",stock:1,tag:"İndirimde",img:""},
+ {name:"Nora Makyaj Masası",cat:"Yatak Odası",price:8900,dims:"100×45×140 cm",stock:1,tag:"Yeni",img:""},
+ {name:"Elit Yemek Odası",cat:"Yemek Odası",price:49500,dims:"Masa + 6 sandalye",stock:1,tag:"",img:""},
+ {name:"Palmira Konsol",cat:"Yemek Odası",price:12800,dims:"140×35×80 cm",stock:1,tag:"",img:""},
+ {name:"Ada Genç Odası",cat:"Genç & Çocuk",price:38000,dims:"Yatak + dolap + çalışma masası",stock:1,tag:"Yeni",img:""},
+ {name:"Mina Mutfak Masası Seti",cat:"Mutfak",price:16500,dims:"Masa + 4 sandalye",stock:0,tag:"",img:""}],
+ gallery:["IMG-20261208-WA0002.jpg","IMG-20261208-WA0003.jpg","IMG-20261208-WA0004.jpg","IMG-20261208-WA0005.jpg","IMG-20261208-WA0007.jpg","IMG-20261208-WA0009.jpg","IMG-20261208-WA0011.jpg","IMG-20261208-WA0012.jpg","IMG-20261208-WA0013.jpg","IMG-20261208-WA0014.jpg","IMG-20261208-WA0015.jpg","IMG-20261208-WA0016.jpg","IMG-20261208-WA0017.jpg","IMG-20261208-WA0018.jpg","IMG-20261208-WA0019.jpg","IMG-20261208-WA0020.jpg","IMG-20261208-WA0021.jpg","IMG-20261208-WA0022.jpg","IMG-20261208-WA0023.jpg","IMG-20261208-WA0024.jpg","IMG-20261208-WA0025.jpg","IMG-20261208-WA0026.jpg","IMG-20261208-WA0027.jpg","IMG-20261208-WA0028.jpg","IMG-20261208-WA0029.jpg","IMG-20261208-WA0030.jpg","IMG-20261208-WA0031.jpg","IMG-20261208-WA0032.jpg","IMG-20261208-WA0033.jpg","IMG-20261208-WA0034.jpg","IMG-20261208-WA0035.jpg","IMG-20261208-WA0036.jpg","IMG-20261208-WA0037.jpg","IMG-20261208-WA0038.jpg","IMG-20261208-WA0039.jpg","IMG-20261208-WA0040.jpg","IMG-20261208-WA0041.jpg","IMG-20261208-WA0042.jpg","IMG-20261208-WA0043.jpg","IMG-20261208-WA0046.jpg","IMG-20261208-WA0047.jpg","VID-20261208-WA0044.mp4","VID-20261208-WA0045.mp4"]};
+let D=DEF;
 const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>Number(n||0).toLocaleString("tr-TR")+" ₺";
+const wa=t=>`https://wa.me/${(D.contact.whatsapp||"").replace(/\D/g,"")}?text=${encodeURIComponent(t)}`;
 const PAL=[38,30,45,24];
 const bg=i=>`linear-gradient(135deg,hsl(${PAL[i%4]} 38% 13%),hsl(${PAL[i%4]} 52% 26%) 55%,hsl(${PAL[i%4]} 34% 9%))`;
-const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa(a.dataset.wa));
 // intro
 const intro=$("#intro"),hide=()=>intro.classList.add("off");
 setTimeout(hide,2800);intro.onclick=hide;
 // glow
 addEventListener("pointermove",e=>{const g=$("#glow");g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
 // cards
-const card=(p,i)=>`<article class="card"><div class="ph" style="background:${bg(i)}"><b>${p[0][0]}</b>${p[5]?`<span class="tag">${p[5]}</span>`:""}</div><h3>${p[0]}</h3><small>${p[3]}${p[4]?"":" · Tükendi"}</small><div class="row"><a href="${wa("Merhaba, "+p[0]+" hakkında bilgi almak istiyorum.")}" target="_blank" rel="noopener">WhatsApp'tan Sor</a></div></article>`;
+const card=(p,i)=>{
+  const media=p.img?`<img src="images/${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`:`<b>${esc((p.name||"?")[0])}</b>`;
+  return `<article class="card"><div class="ph"${p.img?"":` style="background:${bg(i)}"`}>${media}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}</div><h3>${esc(p.name)}</h3><small>${esc(p.dims||"")}${p.stock?"":" · Tükendi"}</small><div class="row"><span class="pr">${p.price>0?fmt(p.price):"Fiyat için arayın"}</span><a href="${wa("Merhaba, "+p.name+" hakkında bilgi almak istiyorum.")}" target="_blank" rel="noopener">WhatsApp'tan Sor</a></div></article>`;
+};
 let shown=6;
-function draw(reset){if(reset)shown=6;$("#gr").innerHTML=P.slice(0,shown).map((p,i)=>card(p,i)).join("");$("#mb").style.display=P.length>shown?"":"none";obs()}
+function draw(reset){if(reset)shown=6;const L=D.products||[];$("#gr").innerHTML=L.slice(0,shown).map((p,i)=>card(p,i)).join("");$("#mb").style.display=L.length>shown?"":"none";obs()}
 $("#mb").onclick=()=>{shown+=6;draw()};
-// gallery — full-bleed luxury mosaic
-const GAL=["IMG-20261208-WA0002.jpg","IMG-20261208-WA0003.jpg","IMG-20261208-WA0004.jpg","IMG-20261208-WA0005.jpg","IMG-20261208-WA0007.jpg","IMG-20261208-WA0009.jpg","IMG-20261208-WA0011.jpg","IMG-20261208-WA0012.jpg","IMG-20261208-WA0013.jpg","IMG-20261208-WA0014.jpg","IMG-20261208-WA0015.jpg","IMG-20261208-WA0016.jpg","IMG-20261208-WA0017.jpg","IMG-20261208-WA0018.jpg","IMG-20261208-WA0019.jpg","IMG-20261208-WA0020.jpg","IMG-20261208-WA0021.jpg","IMG-20261208-WA0022.jpg","IMG-20261208-WA0023.jpg","IMG-20261208-WA0024.jpg","IMG-20261208-WA0025.jpg","IMG-20261208-WA0026.jpg","IMG-20261208-WA0027.jpg","IMG-20261208-WA0028.jpg","IMG-20261208-WA0029.jpg","IMG-20261208-WA0030.jpg","IMG-20261208-WA0031.jpg","IMG-20261208-WA0032.jpg","IMG-20261208-WA0033.jpg","IMG-20261208-WA0034.jpg","IMG-20261208-WA0035.jpg","IMG-20261208-WA0036.jpg","IMG-20261208-WA0037.jpg","IMG-20261208-WA0038.jpg","IMG-20261208-WA0039.jpg","IMG-20261208-WA0040.jpg","IMG-20261208-WA0041.jpg","IMG-20261208-WA0042.jpg","IMG-20261208-WA0043.jpg","IMG-20261208-WA0046.jpg","IMG-20261208-WA0047.jpg","VID-20261208-WA0044.mp4","VID-20261208-WA0045.mp4"];
-const gal=$("#gal");
-GAL.forEach((f,i)=>{
-  const isV=f.endsWith(".mp4");
-  const span=i%7===0?"big":i%7===3?"tall":i%7===5?"wide":"";
-  const d=document.createElement("div");d.className="gi "+span;
-  const num=String(i+1).padStart(2,"0");
-  d.innerHTML=isV
-    ?`<video src="images/${f}" preload="metadata" muted playsinline></video><div class="pl"><b>▶</b></div>`
-    :`<img src="images/${f}" alt="Atmaca Mobilya galeri ${num}" loading="lazy">`;
-  d.insertAdjacentHTML("beforeend",`<span class="num">${num}</span><span class="cap"><em>Atmaca Mobilya</em><i>↗</i></span>`);
-  d.onclick=()=>lbGo(i);gal.append(d);
-});
-// filmstrip
-const strip=$("#lbstrip");
-GAL.forEach((f,i)=>{
-  const isV=f.endsWith(".mp4");
-  const t=document.createElement(isV?"video":"img");
-  t.className="th";t.src="images/"+f;
-  if(isV){t.muted=true;t.preload="metadata";t.playsInline=true}
-  else t.loading="lazy";
-  t.onclick=()=>lbGo(i);strip.append(t);
-});
+// gallery
+function buildGallery(){
+  const G=D.gallery||[],gal=$("#gal");
+  const photos=G.filter(f=>!/\.mp4$/i.test(f)).length,videos=G.length-photos;
+  $("#galsub").textContent=`${photos} fotoğraf · ${videos} video`;
+  gal.innerHTML="";
+  G.forEach((f,i)=>{
+    const isV=/\.mp4$/i.test(f);
+    const span=i%7===0?"big":i%7===3?"tall":i%7===5?"wide":"";
+    const d=document.createElement("div");d.className="gi "+span;
+    const num=String(i+1).padStart(2,"0");
+    d.innerHTML=isV
+      ?`<video src="images/${esc(f)}" preload="metadata" muted playsinline></video><div class="pl"><b>▶</b></div>`
+      :`<img src="images/${esc(f)}" alt="Atmaca Mobilya galeri ${num}" loading="lazy">`;
+    d.insertAdjacentHTML("beforeend",`<span class="num">${num}</span><span class="cap"><em>Atmaca Mobilya</em><i>↗</i></span>`);
+    d.onclick=()=>lbGo(i);gal.append(d);
+  });
+  // filmstrip
+  const strip=$("#lbstrip");strip.innerHTML="";
+  G.forEach((f,i)=>{
+    const isV=/\.mp4$/i.test(f);
+    const t=document.createElement(isV?"video":"img");
+    t.className="th";t.src="images/"+f;
+    if(isV){t.muted=true;t.preload="metadata";t.playsInline=true}
+    else t.loading="lazy";
+    t.onclick=()=>lbGo(i);strip.append(t);
+  });
+}
 // lightbox
 let lx=0;
 function lbRender(){
-  const f=GAL[lx];
-  $("#lbm").innerHTML=f.endsWith(".mp4")?`<video src="images/${f}" controls autoplay playsinline></video>`:`<img src="images/${f}" alt="Atmaca Mobilya ${lx+1}">`;
-  $("#lbc").textContent=`${String(lx+1).padStart(2,"0")} / ${GAL.length}`;
-  [...strip.children].forEach((t,i)=>t.classList.toggle("act",i===lx));
-  const a=strip.children[lx];
-  if(a)strip.scrollTo({left:a.offsetLeft-strip.clientWidth/2+a.clientWidth/2,behavior:"smooth"});
+  const G=D.gallery||[];if(!G.length)return;
+  lx=(lx+G.length)%G.length;
+  const f=G[lx];
+  $("#lbm").innerHTML=/\.mp4$/i.test(f)?`<video src="images/${esc(f)}" controls autoplay playsinline></video>`:`<img src="images/${esc(f)}" alt="Atmaca Mobilya ${lx+1}">`;
+  $("#lbc").textContent=`${String(lx+1).padStart(2,"0")} / ${G.length}`;
+  [...$("#lbstrip").children].forEach((t,i)=>t.classList.toggle("act",i===lx));
+  const a=$("#lbstrip").children[lx];
+  if(a)$("#lbstrip").scrollTo({left:a.offsetLeft-$("#lbstrip").clientWidth/2+a.clientWidth/2,behavior:"smooth"});
 }
-function lbGo(i){lx=(i+GAL.length)%GAL.length;lbRender();$("#lb").classList.add("on");document.body.style.overflow="hidden"}
+function lbGo(i){lx=i;lbRender();$("#lb").classList.add("on");document.body.style.overflow="hidden"}
 function lbClose(){$("#lb").classList.remove("on");$("#lbm").innerHTML="";document.body.style.overflow=""}
 function lbStep(n){lbGo(lx+n)}
 $("#lbx").onclick=lbClose;$("#lbp").onclick=()=>lbStep(-1);$("#lbn").onclick=()=>lbStep(1);
@@ -274,10 +305,33 @@ addEventListener("keydown",e=>{if(!$("#lb").classList.contains("on"))return;if(e
 let tx=0;
 $("#lb").addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
 $("#lb").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)lbStep(dx<0?1:-1)},{passive:true});
+// contact
+function fillContact(){
+  const c=D.contact;
+  $("#c-addr").textContent=c.address||"—";
+  $("#c-hours").textContent=c.hours||"—";
+  $("#c-phone").innerHTML=`${c.phone_name?esc(c.phone_name)+" · ":""}<a href="tel:${esc((c.phone_tel||"").replace(/\s/g,""))}" style="color:var(--tx)">${esc(c.phone_display||"")}</a>`;
+  const ig=$("#c-ig");
+  ig.href=c.instagram||"#";
+  ig.textContent="@"+((c.instagram||"").replace(/\/$/,"").split("/").pop()||"—");
+  $("#c-maps").href="https://www.google.com/maps/search/"+encodeURIComponent(c.maps_query||"Atmaca Mobilya");
+}
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 function obs(){document.querySelectorAll(".card:not(.in),.rv:not(.in),.gi:not(.in)").forEach((el,i)=>{el.style.transitionDelay=(i%3)*.12+"s";io.observe(el)})}
-draw(true);obs();
+// boot — data.json (yönetici panelinin kaydettiği dosya) birincil kaynaktır
+async function boot(){
+  try{
+    const r=await fetch("data.json?v="+Date.now(),{cache:"no-store"});
+    if(r.ok){const j=await r.json();D=Object.assign({},DEF,j,{contact:Object.assign({},DEF.contact,j.contact||{})});}
+  }catch(e){console.warn("data.json yok, varsayılan veriyle devam",e)}
+  fillContact();
+  document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa(a.dataset.wa));
+  draw(true);
+  buildGallery();
+  obs();
+}
+boot();
 </script>
 </body>
 </html>
