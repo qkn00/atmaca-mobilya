@@ -72,34 +72,45 @@ header a:hover{color:var(--g2)}
 .card small{color:var(--mu)}
 .card .row{display:flex;justify-content:flex-end;align-items:center;margin-top:12px}
 .card .row a{font-size:14px;border-bottom:1px solid var(--g1)}
-.feat .card:nth-child(2){margin-top:60px}
 .more{text-align:center;margin-top:50px}
-/* gallery — asymmetric luxury mosaic */
-.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;grid-auto-flow:dense;gap:14px}
-.gi{position:relative;overflow:hidden;border:1px solid var(--ln);cursor:pointer;background:#0a0a0a;opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+/* gallery — full-bleed luxury lookbook */
+.gal-head{text-align:center;margin-bottom:48px;padding:0 28px}
+.gal-head .orn{display:block;color:var(--g1);font-size:20px;margin-bottom:10px}
+.gal-head .eyebrow{margin-bottom:6px}
+.gal-head h2{font-size:clamp(40px,6vw,76px)}
+.gal-head .rule{width:130px;height:1px;background:var(--gold);margin:22px auto 0;position:relative}
+.gal-head .rule:after{content:"✦";position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:var(--bg);color:var(--g1);font-size:13px;padding:0 14px;line-height:22px}
+.gal-sub{margin-top:18px;color:var(--mu);font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,16vw,250px);grid-auto-flow:dense;gap:12px;padding:0 14px}
+.gi{position:relative;overflow:hidden;border:1px solid var(--ln);cursor:pointer;background:#0a0a0a;opacity:0;transform:translateY(34px) scale(.97);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .gi.in{opacity:1;transform:none}
 .gi.big{grid-column:span 2;grid-row:span 2}
 .gi.tall{grid-row:span 2}
 .gi.wide{grid-column:span 2}
-.gi img,.gi video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease,filter .5s;filter:grayscale(.25) brightness(.88)}
-.gi:hover img,.gi:hover video{transform:scale(1.06);filter:none}
-.gi .num{position:absolute;top:12px;left:16px;font:italic 400 16px 'Bodoni Moda',serif;color:#f2ece0cc;text-shadow:0 1px 10px #000c;letter-spacing:.08em;pointer-events:none;transition:.4s;z-index:2}
-.gi:hover .num{color:var(--g2)}
-.gi .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 14px;background:linear-gradient(transparent,#000e);display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--tx);opacity:0;transform:translateY(10px);transition:.4s;pointer-events:none;z-index:2}
+.gi img,.gi video{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.35) brightness(.8);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .7s}
+.gi:hover img,.gi:hover video{transform:scale(1.07);filter:grayscale(0) brightness(1)}
+.gi .num{position:absolute;top:4px;right:16px;font:italic 400 clamp(40px,4.5vw,64px)/1 'Bodoni Moda',serif;color:transparent;-webkit-text-stroke:1px #ffffff3d;pointer-events:none;transition:.5s;z-index:2}
+.gi:hover .num{-webkit-text-stroke-color:#f1d98acc}
+.gi:after{content:"";position:absolute;inset:9px;border:1px solid transparent;transition:.55s;pointer-events:none;z-index:3}
+.gi:hover:after{border-color:#c9a24a99;box-shadow:inset 0 0 26px #c9a24a22}
+.gi .cap{position:absolute;left:0;right:0;bottom:0;padding:46px 16px 14px;background:linear-gradient(transparent,#000000ea);display:flex;justify-content:space-between;align-items:flex-end;opacity:0;transform:translateY(14px);transition:.5s;pointer-events:none;z-index:2}
 .gi:hover .cap{opacity:1;transform:none}
-.gi .cap i{color:var(--g2);font-style:normal;font-size:15px;letter-spacing:0}
+.gi .cap em{font:italic 400 clamp(17px,1.5vw,23px)/1.25 'Bodoni Moda',serif;color:var(--tx)}
+.gi .cap i{color:var(--g2);font-style:normal;font-size:17px}
 .gi .pl{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:1}
-.gi .pl b{width:56px;height:56px;border-radius:50%;border:1px solid #fff8;background:#000a;display:grid;place-items:center;color:var(--g2);font-size:16px;font-weight:400;transition:.3s;backdrop-filter:blur(4px)}
-.gi:hover .pl b{border-color:var(--g1);transform:scale(1.1)}
-.gi:after{content:"";position:absolute;inset:0;border:1px solid transparent;transition:.4s;pointer-events:none;z-index:3}
-.gi:hover:after{border-color:#c9a24aaa;box-shadow:inset 0 0 30px #c9a24a26}
-@media(max-width:1000px){.gal{grid-template-columns:repeat(3,1fr);grid-auto-rows:200px}}
-@media(max-width:640px){.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.gi.big{grid-column:span 2}}
+.gi .pl b{width:58px;height:58px;border-radius:50%;border:1px solid #f1d98a99;background:#000a;display:grid;place-items:center;color:var(--g2);font-size:15px;font-weight:400;backdrop-filter:blur(6px);transition:.4s;box-shadow:0 8px 30px #000a}
+.gi:hover .pl b{transform:scale(1.12);border-color:var(--g2);box-shadow:0 0 30px #c9a24a55}
+@media(max-width:1000px){.gal{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.gal{grid-template-columns:repeat(2,1fr);gap:9px;padding:0 9px;grid-auto-rows:clamp(130px,30vw,190px)}.gi.big{grid-column:span 2}.gi .cap{opacity:1;transform:none;padding-top:28px}.gi .cap em{font-size:15px}}
 /* lightbox with filmstrip */
 #lb{position:fixed;inset:0;z-index:95;background:#000f;display:none;align-items:center;justify-content:center;flex-direction:column;backdrop-filter:blur(8px)}
 #lb.on{display:flex}
 #lbm{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;padding:60px 0 6px}
 #lbm img,#lbm video{max-width:86vw;max-height:100%;border:1px solid var(--ln);background:#000;box-shadow:0 30px 90px #000}
+#lb.on #lbm>*{animation:lbIn .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes lbIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+#lb .brand{position:absolute;top:24px;left:26px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mu);z-index:4}
+#lb .brand b{color:var(--g1);font-weight:400;margin-right:6px}
 #lb .x{position:absolute;top:16px;right:24px;font:300 34px/1 Jost;cursor:pointer;color:#fffc;transition:.3s;display:inline-block;z-index:4}
 #lb .x:hover{color:var(--g2);transform:rotate(90deg)}
 #lb .cnt{position:absolute;top:22px;left:50%;transform:translateX(-50%);font:italic 400 17px 'Bodoni Moda',serif;color:var(--g1);letter-spacing:.22em;z-index:4}
@@ -113,7 +124,7 @@ header a:hover{color:var(--g2)}
 #lbstrip .th{width:46px;height:60px;object-fit:cover;border:1px solid var(--ln);opacity:.4;cursor:pointer;flex:0 0 auto;transition:.3s;background:#111}
 #lbstrip .th:hover{opacity:.8}
 #lbstrip .th.act{opacity:1;border-color:var(--g1);transform:translateY(-4px);box-shadow:0 6px 18px #c9a24a33}
-@media(max-width:640px){#lb .nv{padding:10px;font-size:34px}#lbstrip{padding:10px 16px 14px}}
+@media(max-width:640px){#lb .nv{padding:10px;font-size:34px}#lbstrip{padding:10px 16px 14px}#lb .cnt{top:58px}}
 /* store */
 .store{display:grid;grid-template-columns:1fr 1fr;gap:60px}
 .store h2{font-size:clamp(34px,5vw,60px);margin-bottom:24px}
@@ -162,21 +173,22 @@ footer small{display:block;margin-top:40px;color:#6b665e}
   <div class="three rv"><div><h3>Kaliteli işçilik</h3><p>Dayanıklı malzeme, detaylara dikkat eden üretim.</p></div><div><h3>Özel ölçü &amp; renk</h3><p>Ölçünüze ve mekânınıza uygun seçenekler.</p></div><div><h3>Teslim &amp; montaj</h3><p>Kapıya teslim, kurulum dahil hizmet.</p></div></div>
 </div></section>
 
-<section><div class="wrap">
-  <div class="head rv"><div><span class="eyebrow">Seçkin Ürünler</span><h2>Öne Çıkan Ürünler</h2></div><a href="#urunler" style="color:var(--g1)">Tüm ürünler →</a></div>
-  <div class="grid feat" id="ft"></div>
-</div></section>
-
 <section id="urunler"><div class="wrap">
   <div class="head rv"><div><span class="eyebrow">Ürünlerimiz</span><h2>Tüm ürünlerimiz.</h2></div></div>
   <div class="grid" id="gr"></div>
   <div class="more"><button class="btn" id="mb">Daha fazla göster</button></div>
 </div></section>
 
-<section id="galeri"><div class="wrap">
-  <div class="head rv"><div><span class="eyebrow">Galeri</span><h2>Atmaca Mobilya'dan kareler.</h2></div><span style="color:var(--mu);font-size:14px">41 fotoğraf · 2 video</span></div>
+<section id="galeri">
+  <div class="gal-head rv">
+    <span class="orn">✦</span>
+    <span class="eyebrow">Mağazamızdan</span>
+    <h2>Galeri</h2>
+    <div class="rule"></div>
+    <div class="gal-sub">41 fotoğraf · 2 video</div>
+  </div>
   <div class="gal" id="gal"></div>
-</div></section>
+</section>
 
 <section id="magaza"><div class="wrap store">
   <div class="rv"><span class="eyebrow">Mağazamız</span><h2>Bizi ziyaret edin.</h2>
@@ -196,7 +208,7 @@ footer small{display:block;margin-top:40px;color:#6b665e}
   <small>© 2026 Atmaca Mobilya. Tüm hakları saklıdır.</small>
 </div></footer>
 
-<div id="lb"><span class="x" id="lbx">×</span><span class="nv pv" id="lbp">‹</span><span class="cnt" id="lbc"></span><span class="nv nx" id="lbn">›</span><div id="lbm"></div><div id="lbstrip"></div></div>
+<div id="lb"><span class="brand"><b>✦</b>Atmaca Mobilya · Galeri</span><span class="x" id="lbx">×</span><span class="nv pv" id="lbp">‹</span><span class="cnt" id="lbc"></span><span class="nv nx" id="lbn">›</span><div id="lbm"></div><div id="lbstrip"></div></div>
 
 <script>
 const WA="905466471492"; // WhatsApp numarası (Ömer Atmaca, başında + olmadan)
@@ -216,11 +228,10 @@ setTimeout(hide,2800);intro.onclick=hide;
 addEventListener("pointermove",e=>{const g=$("#glow");g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
 // cards
 const card=(p,i)=>`<article class="card"><div class="ph" style="background:${bg(i)}"><b>${p[0][0]}</b>${p[5]?`<span class="tag">${p[5]}</span>`:""}</div><h3>${p[0]}</h3><small>${p[3]}${p[4]?"":" · Tükendi"}</small><div class="row"><a href="${wa("Merhaba, "+p[0]+" hakkında bilgi almak istiyorum.")}" target="_blank" rel="noopener">WhatsApp'tan Sor</a></div></article>`;
-$("#ft").innerHTML=[P[0],P[4],P[1]].map((p,i)=>card(p,i)).join("");
 let shown=6;
 function draw(reset){if(reset)shown=6;$("#gr").innerHTML=P.slice(0,shown).map((p,i)=>card(p,i)).join("");$("#mb").style.display=P.length>shown?"":"none";obs()}
 $("#mb").onclick=()=>{shown+=6;draw()};
-// gallery — mosaic
+// gallery — full-bleed luxury mosaic
 const GAL=["IMG-20261208-WA0002.jpg","IMG-20261208-WA0003.jpg","IMG-20261208-WA0004.jpg","IMG-20261208-WA0005.jpg","IMG-20261208-WA0007.jpg","IMG-20261208-WA0009.jpg","IMG-20261208-WA0011.jpg","IMG-20261208-WA0012.jpg","IMG-20261208-WA0013.jpg","IMG-20261208-WA0014.jpg","IMG-20261208-WA0015.jpg","IMG-20261208-WA0016.jpg","IMG-20261208-WA0017.jpg","IMG-20261208-WA0018.jpg","IMG-20261208-WA0019.jpg","IMG-20261208-WA0020.jpg","IMG-20261208-WA0021.jpg","IMG-20261208-WA0022.jpg","IMG-20261208-WA0023.jpg","IMG-20261208-WA0024.jpg","IMG-20261208-WA0025.jpg","IMG-20261208-WA0026.jpg","IMG-20261208-WA0027.jpg","IMG-20261208-WA0028.jpg","IMG-20261208-WA0029.jpg","IMG-20261208-WA0030.jpg","IMG-20261208-WA0031.jpg","IMG-20261208-WA0032.jpg","IMG-20261208-WA0033.jpg","IMG-20261208-WA0034.jpg","IMG-20261208-WA0035.jpg","IMG-20261208-WA0036.jpg","IMG-20261208-WA0037.jpg","IMG-20261208-WA0038.jpg","IMG-20261208-WA0039.jpg","IMG-20261208-WA0040.jpg","IMG-20261208-WA0041.jpg","IMG-20261208-WA0042.jpg","IMG-20261208-WA0043.jpg","IMG-20261208-WA0046.jpg","IMG-20261208-WA0047.jpg","VID-20261208-WA0044.mp4","VID-20261208-WA0045.mp4"];
 const gal=$("#gal");
 GAL.forEach((f,i)=>{
@@ -231,7 +242,7 @@ GAL.forEach((f,i)=>{
   d.innerHTML=isV
     ?`<video src="images/${f}" preload="metadata" muted playsinline></video><div class="pl"><b>▶</b></div>`
     :`<img src="images/${f}" alt="Atmaca Mobilya galeri ${num}" loading="lazy">`;
-  d.insertAdjacentHTML("beforeend",`<span class="num">${num}</span><span class="cap">Galeri<i>↗</i></span>`);
+  d.insertAdjacentHTML("beforeend",`<span class="num">${num}</span><span class="cap"><em>Atmaca Mobilya</em><i>↗</i></span>`);
   d.onclick=()=>lbGo(i);gal.append(d);
 });
 // filmstrip
