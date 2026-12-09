@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "contact": {
     "address": "Cumayeri, Çevrik, 81700 Cumayeri/Düzce",
     "hours": "Pzt–Cmt 09:00 – 19:00",
@@ -92,12 +92,12 @@
     },
     {
       "name": "Elit Yemek Odası",
-      "cat": "Yemek Odası",
-      "price": 49500,
+      "cat": "Yatak Odası",
+      "price": 50000,
       "dims": "Masa + 6 sandalye",
       "stock": 1,
-      "tag": "",
-      "img": ""
+      "tag": "İndirimde",
+      "img": "20989-mxgc823n-pkb9.webp"
     },
     {
       "name": "Palmira Konsol",
